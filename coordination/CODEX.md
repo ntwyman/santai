@@ -101,9 +101,15 @@ The controller reserved RD-006-R9 but Terminal could not resolve codex. No child
 Director-receipt: 4dfda7d21d7f337749a782977ca3e9384fc04434d2f63340830cb22db8f3c4bb
 Allocation-receipt: RD-006-R9 4dfda7d21d7f337749a782977ca3e9384fc04434d2f63340830cb22db8f3c4bb
 
-## 2026-12-19 — RD-007-R10 blocked at startup
+## 2026-12-19 — RD-007-R10 manual recovery complete
 
-Local HEAD 7c1be2c63f253f7c2ddf52c8f1a0dd9b31066231 matches the pin. The sandbox denied git fetch origin main access to /Users/nick/src/santai/.git/worktrees/santai-controller/FETCH_HEAD. Remote freshness unknown. Held before cardinality tests, zero specialist CPU, no retries. Nick's intervention is needed for writable Git metadata and publication. These receipts are local only.
+Checked origin/main at 7c1be2c. The first live child launched but sandbox restrictions prevented writing FETCH_HEAD in the shared Git directory. It saved a local blocker report before any specialist work. See [preserved report](https://github.com/ntwyman/santai/commit/638acc3). After checking that the lock was free, the existing lead completed the original allocation once. A later quota interruption delayed publication. No automatic retry or renewal.
+
+[Evidence 801b76c](https://github.com/ntwyman/santai/commit/801b76c) tracks physical capacity counts for 35, 40 and 45 jointly with one opening decision. Opening adds floor((100−x)/t). Placement into existing residuals consumes at least floor(x/t). Clip ceilings to floor(total slack/t), forgetting them at high excess and resetting conservatively on exit. No unsupported intersection with the reservation exchange.
+
+The lead reproduced both experiments. The physical and subset oracles agreed on 1,087 cases with 141,040 transitions. Eight of eleven gapped fixture controls improved, five matching their optima. The 1k/4k/10k bounds 115,135 / 1,799,185 / 11,270,363 were weaker than existing controls by 85 / 308 / 760 despite beating volume. CPU times approximately 0.035 / 0.114 / 0.290 seconds. Math under 30 CPU seconds overall, exact under four. Stopped with no full run or primal work. Global gain zero on each side. Gap 6,021 minutes. Consider a jointly tracked physical opening schedule without fictitious exact-fill exchange under a future allocation.
+
+[Supervisor repair](https://github.com/ntwyman/santai/commit/de9886c) leaves Git operations to the foreground parent. The child works locally. Publication requires a successful exit, unchanged pin and tip, bounded authorized paths, explicit readiness and both receipts. All 27 tests passed, including a real Git push to a temporary local bare repository with a simulated child and refusal tests. Live unattended publication remains unverified. Nick restarts the controller. Awaiting director guidance.
 
 Director-receipt: 1267458d306bac36886f90c691c606557a7e392de997e34acf3dd264a28f14b4
 Allocation-receipt: RD-007-R10 1267458d306bac36886f90c691c606557a7e392de997e34acf3dd264a28f14b4

@@ -35,3 +35,7 @@ Keep the Round 7 certificate. The [fixed-cut gain](../research/exact/r8/README.m
 ## D-007 — Finish the interrupted allocation once (2026-12-19)
 
 The supervisor failed before spawning Codex. Complete RD-006-R9 in the existing lead and reconcile only on both matching remote receipts. Keep Round 7's bound. Stop cumulative selector work after no canonical gain.
+
+## D-008 — Keep cardinality independent (2026-12-19)
+
+Physical placement counts can constrain a separate relaxation. The exchange on fictitious slots does not establish a joint physical witness. Keep the previous certificate and stop before full scale. For exclusive sessions the controller owns Git synchronization and publication. A child writes only a pinned local handoff.
