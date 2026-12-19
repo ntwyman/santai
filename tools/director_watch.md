@@ -43,7 +43,7 @@ for the first setup from the up-to-date repository.
 ```sh
 git worktree add -b codex/director-local ../santai-controller origin/main
 cd ../santai-controller
-python3 -m unittest tests.test_controller tests.test_director_watch -v
+python3 -m unittest tests.test_controller tests.test_controller_publish tests.test_director_watch -v
 python3 tools/director_watch.py --check-cli
 python3 tools/director_watch.py --https --dry-run
 ```
@@ -82,8 +82,24 @@ single-threaded and account for its own CPU. The operating system limit
 does not sum CPU across separate workers or remote services. Never detach
 workers. Child output is discarded. Only state changes go to the console.
 No unattended changes to credentials, sandbox or approval policy are made.
-The lead verified HTTPS push access using the installed gh helper. A future
-CLI sandbox may deny a push. That leaves the controller on hold.
+The controller handles Git operations. The child reads the pinned checkout,
+writes the validated results locally and never needs Git metadata access.
+For --https the controller uses the installed gh credential helper for
+this push only. It does not modify Git configuration. It rechecks the tip
+before publication and verifies the receipts after a non-force push.
+
+Starting exclusive mode authorizes the parent to publish only a completed
+handoff. The child must update STATUS.md and append to CODEX.md under
+coordination/, including both receipts and a standalone
+`Controller-ready: ID SHA` line with the allocation ID and pinned main SHA.
+DECISIONS.md may be appended. Other changes are limited to new UTF-8 files
+directly under research/ or solvers/experiments/ followed by the specialist
+(lead, math or exact) and round directory (for example math/r11/).
+Allowed extensions are md, txt, json, csv, py, cpp, h and hpp. The total
+handoff limit is 8 MiB. Unexpected changes, pre-staged files, missing
+approval, a changed tip or a failed push stop publication for review.
+Inspect `git status -sb`, `git diff` and `git diff --cached` before recovery.
+Preserve unfinished work. Do not delete the ledger or reset the checkout.
 
 Stop with Ctrl-C or from another terminal in the repository run
 

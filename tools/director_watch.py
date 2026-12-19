@@ -256,8 +256,59 @@ def child(prompt, deadline, handle, stop, command=None):
                 raise
 
 
+def publish_handoff(item, name, https):
+    """Publish only a completed, pinned, local research handoff under the leader lock."""
+    if git('rev-parse','HEAD')!=item.sha or not git('branch','--show-current').startswith('codex/director-'):
+        raise ValueError('Controller branch or commit changed')
+    if git('diff','--cached','--name-only'):
+        raise ValueError('Unexpected staged changes')
+    # Do not strip leading status bytes or interpret quoted path names.
+    raw = subprocess.check_output(['git','status','--porcelain=v1','-z','--untracked-files=all'],
+                                  cwd=ROOT,timeout=30).decode()
+    paths = []
+    handoff = {'coordination/CODEX.md','coordination/STATUS.md'}
+    round_number = int(name.split('-R')[1])
+    allowed = re.compile(r'(?:research|solvers/experiments)/(?:lead|math|exact)/r'
+                         +str(round_number)+r'/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:md|txt|json|csv|py|cpp|h|hpp)')
+    size = 0
+    for entry in raw.rstrip('\0').split('\0'):
+        path = entry[3:]
+        existing = path in handoff or path=='coordination/DECISIONS.md'
+        if not ((existing and entry[:3]==' M ') or
+                (entry[:3]=='?? ' and allowed.fullmatch(path))):
+            raise ValueError('Unexpected worktree change. Inspect git status manually')
+        file = ROOT/path
+        if file.resolve()!=file or not file.is_file():
+            raise ValueError('Invalid handoff path')
+        size += file.stat().st_size
+        if size>8*1024*1024 or '\0' in file.read_text(encoding='utf-8'):
+            raise ValueError('Large or binary handoff requires review')
+        if existing and path!='coordination/STATUS.md':
+            if not file.read_text().startswith(git('show',item.sha+':'+path)):
+                raise ValueError('Existing coordination history changed')
+        paths.append(path)
+    if not handoff.issubset(paths):
+        raise ValueError('Incomplete local handoff')
+    reply = (ROOT/'coordination/CODEX.md').read_text()[len(item.replies):].splitlines()
+    required = [MARK+item.pin, f'Allocation-receipt: {name} {item.pin}',
+                f'Controller-ready: {name} {item.sha}']
+    if not all(reply.count(line)==1 for line in required):
+        raise ValueError('Missing local publication approval or receipts')
+    git('add','--',*paths)
+    git('diff','--cached','--check')
+    if set(git('diff','--cached','--name-only').splitlines())!=set(paths):
+        raise ValueError('Staged files changed')
+    git('commit','-m','[Codex] '+name+' verified controller handoff')
+    if https:
+        git('-c','credential.helper=','-c','credential.helper=!gh auth git-credential',
+            'push','https://github.com/ntwyman/santai.git','HEAD:refs/heads/main')
+    else:
+        git('push','origin','HEAD:refs/heads/main')
+
+
 class Controller:
-    def __init__(self, directory, remote, run, runs, minutes, deadline, sync=prepare, check_cli=cli):
+    def __init__(self, directory, remote, run, runs, minutes, deadline, sync=prepare, check_cli=cli, publish=None):
+        self.publish = publish
         self.directory, self.remote, self.run = directory, remote, run
         self.remaining, self.minutes, self.deadline = runs, minutes, deadline
         self.sync = sync
@@ -321,16 +372,24 @@ class Controller:
         limit = min(minutes,self.minutes)
         end = min(self.deadline,time.monotonic()+60*limit)
         receipt = prefix+item.pin
+        round_number = int(name.split('-R')[1])
         prompt = (f'Exclusive controller. Only execute {name} at {item.sha}, digest {item.pin}. '
             'Read AGENTS.md and both director files. Stop if superseded, blocked, PAUSE, '
             'failed validation, two unproductive batches or proof. No other allocations, '
             'controllers, permission changes, external costs or retries. '
             f'At most {count} specialist(s), single-threaded per specialist, {limit} CPU minutes '
             f'each. Finish including push within {int(end-time.monotonic())} wall seconds. '
-            'Do not invoke a second watcher. Use git fetch directly for check-ins. '
-            'Reserve handoff time. Use existing permissions only. Commit and push HEAD to '
-            'origin/main without force. If needed use the same HTTPS repo and installed gh '
-            'credential helper. Append a dated CODEX.md response with both standalone lines:\n'
+            'The supervising parent handles all Git synchronization and publication. '
+            'Do not fetch, stage, commit, push, launch another watcher or create worktrees. '
+            'Read the pinned checkout. Use isolated directories in this worktree. '
+            'Write only new text files directly under research/{math,exact,lead}/'
+            f'r{round_number}/ or solvers/experiments/{{math,exact,lead}}/r{round_number}/ '
+            '(extensions md txt json csv py cpp h hpp). Use temporary paths for benchmarks. '
+            'Update coordination/STATUS.md, optionally append to coordination/DECISIONS.md, '
+            'and append dated results to coordination/CODEX.md. Only after validation, '
+            'if complete and ready for immediate publication, add this standalone line:\n'
+            f'Controller-ready: {name} {item.sha}\n'
+            'On failure explain the blocker and omit that approval. Include both receipt lines:\n'
             +MARK+item.pin+'\n'+receipt)
         self.check_cli()
         self.save(name,item.pin,'pending-or-failed')
@@ -352,6 +411,12 @@ class Controller:
         if self.run(prompt,end,stop)!=0:
             return 'HOLD failed or interrupted '+name
         latest = self.remote()
+        if self.publish is not None:
+            if (latest.sha!=pinned_sha or paused(latest) or self.pause.exists()
+                    or time.monotonic()>=end):
+                return 'HOLD changed tip, pause or deadline '+name
+            self.publish(item,name)
+            latest = self.remote()
         lines = latest.replies.splitlines()
         if receipt not in lines or MARK+item.pin not in lines:
             return 'HOLD missing remote receipts '+name
@@ -422,7 +487,8 @@ def main():
             prepare(git('rev-parse','HEAD'))
             Controller(directory,lambda:fetch(args.https),
                        lambda p,end,stop:child(p,end,handle,stop),args.runs,args.cpu_minutes,
-                       time.monotonic()+60*args.session_minutes).loop()
+                       time.monotonic()+60*args.session_minutes,
+                       publish=lambda item,name:publish_handoff(item,name,args.https)).loop()
             return
         monitor=Monitor(directory,lambda:fetch(args.https),lambda prompt:launch(prompt,handle))
         failures=0

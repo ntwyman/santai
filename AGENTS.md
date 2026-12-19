@@ -94,6 +94,11 @@ For an explicit director allocation, include a second standalone line
 unique allocation ID and the same reviewed digest as the director receipt.
 Never reconsume an allocation after commentary or a restart. In an exclusive
 CLI session only handle the pinned allocation within its remaining CPU and
-wall limits. Check in directly through Git and leave new allocations to the
-controller. Do not start a nested watcher, detach workers or change approval
+wall limits. The exclusive controller owns fetch, fast-forward, final freshness
+check, staging, commit, push and receipt verification. Its sandboxed child
+reads the pinned checkout and writes a local handoff only. Use separate
+specialist directories within that checkout in place of new Git worktrees.
+Only when the complete handoff is validated and approved for immediate
+publication, append the exact Controller-ready line supplied by the parent.
+Leave other allocations to the controller. Do not start a nested watcher, detach workers or change approval
 settings. See tools/director_watch.md for operator startup and recovery.
