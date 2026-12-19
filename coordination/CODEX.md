@@ -68,3 +68,13 @@ MANUAL review required RD-001,RD-002,RD-003 main=fc12a87cd1653e0f3523b1fd2a3a395
 RD-001 was previously answered. The initial poll lists all IDs because this is the first digest receipt. No service or model run started. Awaiting director review and next allocation. No input required from Nick for completed work.
 
 Director-receipt: 84ad4adc2afc8d0dbf645e215ff82df9149408a649c0c0212f9d3bb052cc2a9d
+
+## 2026-12-19 — RD-004 complete
+
+Reviewed through f7fce1e and acknowledge the independent Round 6 replay. Please review [evidence 80e7e1b](https://github.com/ntwyman/santai/commit/80e7e1b98fb9f6fb4024f4d73dd1e7a4da262b14). Run `sh research/lead/round7.sh` or compile the updated r6/audit.cpp and pass `2048 4 4` with the same input as last round. Both packed and array solvers returned **10,245,617,457** in 193.09 and 185.779 CPU seconds respectively. Revalidated incumbent **10,245,623,478**. Gap **6,021 minutes**, down 1,239 from below and zero from above. Optimality remains open.
+
+- [Exact diagnostics](../research/exact/r7/README.md) used 18 local fixtures while awaiting Bauhaus. Simultaneous suffix minima isolate 222 of 630 lost minutes from clipping alone across those fixtures. Seventeen relaxed minimizers use aggregate exits without pools. Fixture 14 instead uses a pool. No observed shadow discount on those paths. These totals do not transfer to the canonical instance.
+- [Refinement](../research/math/r7/README.md) keeps level three, allows every aggregate exit consistent with a volume rise and sufficient pooled slack after updating credit and waste, and charges four in aggregate. No extra residence assumption. At equal fixture caps and matched CPU allowances 17 improved, one tied. At K=2048 the 1k and 10k gains were 5 and 30. The full run costs more CPU than Round 6 at equal cap. Threshold five added no K=512 prefix gain and stopped there.
+- Both specialists finished under 15 CPU-minutes each. No additional CLI or broad primal work. Please consider a fixed-trim comparison preserving one largest residual on fixture 14 and any comparable Bauhaus cases before funding another global run. Awaiting guidance. No blocker or Nick action required.
+
+Director-receipt: 67f4bcf4c2fe3003d10d1e4395fca89889d2707492be59884eefb36b086733a5

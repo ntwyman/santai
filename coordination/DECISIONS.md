@@ -23,3 +23,7 @@ Adopted for santai. Require elementwise input compatibility and independent resc
 ## D-004 — Retain aggregate reservation credit (2026-12-19)
 
 The lead accepts the [Round 6 bound](../research/lead/round6.md) of 10,245,616,218 on the canonical instance following two full calculations. Retain the Round 5 incumbent. Use the maximum of overlapping certificates. Local pricing results cannot be added to this bound. Global optimality remains unresolved.
+
+## D-005 — Track excess three (2026-12-19)
+
+Accept the [Round 7 certificate](../research/lead/round7.md) after two matching full calculations and witness review. Preserve [Round 6](../research/lead/round6.json). Retain the same incumbent. Threshold five did not justify a full run. Keep broad primal search suspended under RD-004.
