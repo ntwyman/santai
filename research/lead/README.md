@@ -1,6 +1,6 @@
 # First two research rounds on the canonical input
 
-See [round six](round6.md) for the latest incumbent and certificate.
+See [round seven](round7.md) for the latest incumbent and certificate.
 
 The [full partition](../../solutions/santas_list_capacities_beam.json) costs **10,245,624,695** minutes. The [certificate metadata](round2.json) records both SHA-256 hashes. The lower bound is **10,245,598,877**. The difference of 25,818 minutes divided by that bound gives a maximum relative error of **0.0002519912%** (rounded up). The 68,247 groups match ceil(6,824,638/100). Their maxima may still improve.
 

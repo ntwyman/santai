@@ -65,12 +65,16 @@ struct Table {
 };
 int main(int argc,char**argv){
     int n;
-    if(argc!=2||!(cin>>n)||n<1||n>300000)return 1;
+    if((argc!=2 && argc!=4)||!(cin>>n)||n<1||n>300000)return 1;
     int k=stoi(argv[1]);
+    // Round 7 optional threshold and aggregate charge. Defaults reproduce R6.
+    int far=argc==4?stoi(argv[2]):3;
+    int charge=argc==4?stoi(argv[3]):3;
+    if(far<3 || far>5 || charge<3 || charge>far)return 1;
     if(k<1||k>100000)return 1;
     vector<int> c(n);
     for(int &v:c)if(!(cin>>v)||v<1||v>100||(v!=2 && v%5))return 1;
-    array<Table,3> now,after;
+    vector<Table> now(far),after(far);
     now[0].rows.push_back({{},0,0});
     using Costs=array<int,5>;
     Costs distant,debt;
@@ -88,25 +92,25 @@ int main(int argc,char**argv){
         Costs next,lower;
         next.fill(INF);lower.fill(INF);
         auto record=[&](int credit,int cost,int lost){
-            next[credit]=min(next[credit],cost+3*unit);
+            next[credit]=min(next[credit],cost+charge*unit);
             lower[credit]=min(lower[credit],lost);
         };
         for(int b=0;b<=4;b++)if(distant[b]<INF){
             auto advance=[&](int z,int lost){
                 record(z,distant[b],lost);
-                int remaining=slack+200-2*z-lost;
+                int remaining=slack+100*(far-1)-2*z-lost;
                 if(bins>old && remaining>=0){
                     if(remaining%5)abort();
                     Slots a{};
                     a[0]=remaining/5;
-                    after[2].push(a,z,distant[b]+2*unit);
+                    after[far-1].push(a,z,distant[b]+(far-1)*unit);
                 }
             };
             if(c[i]!=2)advance(b,debt[b]);
             else if(b)advance(b-1,debt[b]);
             else {advance(4,debt[b]); advance(1,debt[b]+1);}
         }
-        for(int level=0;level<3;level++)for(auto& r:now[level].rows){
+        for(int level=0;level<far;level++)for(auto& r:now[level].rows){
             int base=old+level-bins;
             auto place=[&](int need,int credit){
                 Slots a=r.slots;
@@ -126,8 +130,8 @@ int main(int argc,char**argv){
                     after[base].push(b,credit,r.value+unit*base);
                 }
                 int e=base+1;
-                if(e==3){
-                    int lost=slack+300-2*credit-5*(20-need);
+                if(e==far){
+                    int lost=slack+100*far-2*credit-5*(20-need);
                     for(int x:a)lost-=5*x;
                     if(lost<0)abort();
                     record(credit,r.value,lost);
@@ -150,7 +154,7 @@ int main(int argc,char**argv){
             else{place(2,4);place(1,1);}
         }
         distant=next;debt=lower;
-        for(int level=0;level<3;level++)after[level].reduce(k,slack+level*100);
+        for(int level=0;level<far;level++)after[level].reduce(k,slack+level*100);
         now.swap(after);
     }
     int answer=*min_element(distant.begin(),distant.end());

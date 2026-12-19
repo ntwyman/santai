@@ -30,7 +30,7 @@ def main():
     if not __debug__:raise RuntimeError('Use Python without -O')
     inst=load_instance('data/santas_list_capacities.json')
     old=check('research/lead/round5.json',inst)
-    new=check('solutions/incumbent_metadata.json',inst)
+    new=check('research/lead/round6.json',inst)
     assert old['solution_sha256']==new['solution_sha256']
     assert new['bound_cap']==2048 and new['bound_mode']==2
     test()

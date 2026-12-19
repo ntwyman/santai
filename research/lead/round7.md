@@ -1,0 +1,23 @@
+# Round 7 · RD-004 proof-first pilot
+
+The unchanged [incumbent](../../solutions/santas_list_capacities_round5.json) costs **10,245,623,478**. Both calculators give a lower bound of **10,245,617,457**. The [certificate](../../solutions/incumbent_metadata.json) leaves **6,021 minutes** open (0.588 ppm). This closes 1,239 minutes from below and zero from above, 17.07% of the [previous gap](round6.json). Global optimality is open.
+
+[Packed run](../math/r7/full.txt) took 193.09 CPU seconds (210.958 wall). The separate array implementation took 185.779 CPU seconds (203.649 wall). Both used K=2048 on the identical 300,000 items. Each specialist stayed within 15 CPU-minutes. The pilot stopped after this single full comparison. For the next review, isolate the cost of pooling by preserving one largest slot on the pooled-only fixture 14 while holding the trim schedule fixed. No unconditional gain from increasing the threshold is assumed.
+
+## Where the relaxation loses information
+
+The requested Bauhaus cases were unavailable at the start. We generated [18 adversarial fixtures and optimal paths](../exact/r7/README.md), including six with interspersed small items. All items above 50 require separate groups. Assigning the small items to the last heavy group attains every suffix count lower bound from heavy items simultaneously. This gives an exact oracle even when we cap the charged excess at three on the identical feasible set.
+
+Over these separate instances the Round 6 bound at K=512 fell short by 630 minutes in total. Clipping charges alone accounts for 222. The remaining difference of 408 arises when relaxing histories. Seventeen selected minimizing histories exit the aggregate without any state pooling or slot merging. In fixture 0 no physical schedule can reproduce the selected immediate exit. The last scanned item weighs 55 and cannot fit any existing residual. Fixture 14 instead loses information at pooling. None of these observations establishes the frequency or value of these events in a full optimum.
+
+## Retaining one more level
+
+We used the [threshold proof and matched experiments](../math/r7/README.md). The full calculation tracks excess 0 to 3 separately, then charges four at excess at least four. The suffix volume count can increase by at most one. Hence every real exit has a volume rise, no opening and destination level three. On each rise allow all credit updates, with both reservation choices when required. Reconstruct a pooled slot from slack plus 300 less prepaid weight and the minimum shadow waste. This dominates each represented witness's residual sum. A negative result excludes no real exit. Earlier returns and overly large slots may still occur on relaxed histories. No delay is inferred from one selected path.
+
+The [array audit](../../solvers/experiments/lead/r6/audit.cpp) now takes optional threshold and charge arguments. It retains the old defaults. It derives waste from live capacity independently of the [packed solver](../../solvers/experiments/math/r7/levels.cpp). Tracked slack at threshold four is at most 399 pounds, so even the pooled slot can reach 79 units and the previous six-bit field would be insufficient. Both implementations have room for at least 127 units per slot. The largest tested threshold five needs at most 99. Excess charges fit in signed 32 bits and total costs use signed 64 bits.
+
+At K=512 keeping level three and charging three in the aggregate reduced the sum of fixture gaps to 455. Charging four reduced it to 440. Fixture 3 has no trimming and scores 145, 166 and 169 respectively, against optimum 169. Across fixtures these are comparisons of distinct bounds. A changed charge may change trimming. Retaining level four helped on synthetic cases but added nothing on either canonical prefix at K=512, so we stopped at threshold four for the full run.
+
+## Checks and scope
+
+Run `sh research/lead/round7.sh` from the repository root with Python assertions enabled and a C++17 compiler supporting unsigned 128-bit integers. The [audit log](r7/audit.txt) lists case ID, optimum and bounds at threshold/charge 3/3, 4/3, 4/4 and 5/5. The lead validated the 18 witnesses, reproduced the diagnostic traces, and checked both implementations against 40 additional subset optima. All 11 tests passed and the baseline harness reproduced all eight scores using temporary output paths. Both implementations agreed at K=2048 on the sample (941) and on prefixes of 1,000 (115,237) and 10,000 (11,271,241), gains of 5 and 30 over Round 6 on those prefixes. These checks justified one full test with independent replay. The larger state space costs more CPU per item. No broad primal search was run.

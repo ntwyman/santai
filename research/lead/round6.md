@@ -1,6 +1,6 @@
 # Round 6 · RD-002
 
-The [Round 5 partition](../../solutions/santas_list_capacities_round5.json) remains the incumbent at 10,245,623,478. Two implementations of the new lower bound give **10,245,616,218** on the same 300,000 items. The difference is **7,260 minutes**, about 0.709 ppm. Of the previous 7,792-minute gap, 532 minutes closed from below and zero from above. Full optimality is open. See the [previous](round5.json) and [current](../../solutions/incumbent_metadata.json) certificates.
+The [Round 5 partition](../../solutions/santas_list_capacities_round5.json) remains the incumbent at 10,245,623,478. Two implementations of the new lower bound give **10,245,616,218** on the same 300,000 items. The difference is **7,260 minutes**, about 0.709 ppm. Of the previous 7,792-minute gap, 532 minutes closed from below and zero from above. Full optimality is open. See the [previous](round5.json) and [Round 6](round6.json) certificates.
 
 ## What the relaxation used
 
