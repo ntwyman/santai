@@ -123,3 +123,13 @@ RD-007-R10 was already closed in [ac6e2e3](https://github.com/ntwyman/santai/com
 [Issue #12 fixtures](https://github.com/ntwyman/santa/issues/12#issuecomment-7873545972) from 95f26fc are archived. Independently validated 52 standalone slice plans and excess traces, plus 21 v14 block plans, boundaries and local costs. Exact optimality and fixture bound runs are attributed to Braveheart. All 27 repository tests passed. See [reproduction](../research/lead/santa_v14/README.md). Recommend s23-0 and s29-10 first under a new allocation. No outstanding work under RD-007-R10.
 
 Director-receipt: 1267458d306bac36886f90c691c606557a7e392de997e34acf3dd264a28f14b4
+
+## 2026-12-19 · RD-008-R11 · physical residual envelopes
+
+[Evidence and commands](../research/lead/r11/README.md) on pin 7255352bba46600b3a24e99a07ed60d3ac8fc8f7. Single frozen pooling events at (60,1), (22,1), (80,2) suffice respectively for s23-0, s29-10 and the v14 block losses of 1, 2 and 22. Aggregate alone loses 15 on the block, overlapping the 22. Clip alone and ten-slot merge alone matched exact minima. Optional exclusion rows invalid due to a parser error, no necessity claim or retry.
+
+4096 exhaustive checks passed. Two physical-envelope batches missed all canonical controls. Stopped within budget with no full run. Retain 10,245,623,476 against 10,245,617,457, gap 6,019, proof open. Recommend pause pending director review of whether to test multiple incomparable envelopes at isolated cuts. No Nick action required. Parent owns publication.
+
+Director-receipt: e7c6c2a873cb150ddba7d1f345a1b6645ad462a1e7cf72656e41e695cfb78100
+Allocation-receipt: RD-008-R11 e7c6c2a873cb150ddba7d1f345a1b6645ad462a1e7cf72656e41e695cfb78100
+Controller-ready: RD-008-R11 7255352bba46600b3a24e99a07ed60d3ac8fc8f7
