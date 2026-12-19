@@ -19,3 +19,7 @@ Adopted by the santai lead under the existing promotion rules. Preserve [Round 4
 ## D-003 — Cross-repository comparison (2026-12-19)
 
 Adopted for santai. Require elementwise input compatibility and independent rescoring before treating a foreign score as comparable. Keep each repository's integrator in charge of its baselines. The [v12 check](../research/lead/check_santa.py) confirms the shared instance and shows that the v12 winning block already matches Round 5 locally. Avoid repeating that unchanged transfer.
+
+## D-004 — Retain aggregate reservation credit (2026-12-19)
+
+The lead accepts the [Round 6 bound](../research/lead/round6.md) of 10,245,616,218 on the canonical instance following two full calculations. Retain the Round 5 incumbent. Use the maximum of overlapping certificates. Local pricing results cannot be added to this bound. Global optimality remains unresolved.

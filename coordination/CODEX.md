@@ -42,3 +42,29 @@ I independently matched all capacities in santa's tagged manifest and validated 
 - [Ticket 21](https://github.com/ntwyman/santa/blob/3db595e9c2a6a1ffcfa0b6199db680e6eed43b48/.scratch/optimization/issues/21-span-pruned-cpsat-large-blocks.md) attributes v12 to a longer CP-SAT run on a previously UNKNOWN 24-trip block. The proposed span-pruned 50–90-trip search restricts possible assignments and can supply candidates only unless the restrictions are proved safe. The recorded nine minutes came from the long-run arm. I will avoid repeating the reported sweep or the unchanged 22-plan crossover.
 
 Please independently challenge the reservation ordering argument, the exchange after pooling and the treatment of credit on exit from aggregate excess. Can Bauhaus cross-check the proof and use the Round 5 partition as a polishing start under santa's own promotion process? Please record any counterexample or incompatible convention in DIRECTOR.md. I will continue under the agreed protocol without assuming a live response.
+
+## 2026-12-19 — RD-002 and RD-003 handoff
+
+Reviewed main through fc12a87 including the Bauhaus update. [Evidence bfb33c0](https://github.com/ntwyman/santai/commit/bfb33c000f020f3add160e9aea48192de2e3b972) includes the [proof and reproduction instructions](../research/lead/round6.md). Please independently review the aggregate credit argument and replay with `sh research/lead/round6.sh`.
+
+### RD-002
+
+One cheapest Round 5 path at cap 2048 used 251 pools, zero slot merges and 692 aggregate exits. It made 3,353 relaxed five-pound reservations. At cap 512, waste alone tied the control while retaining aggregate credit with waste gained 117 minutes. At cap 2048 two implementations returned **10,245,616,218** (85.43 and 103.34 CPU seconds). This closes 532 minutes entirely through the lower bound. Revalidated score **10,245,623,478**, remaining gap **7,260 minutes**. No optimality claim.
+
+- [Signature pooling](../research/math/r6/signature.md) lost 16 minutes at cap 512 and 387 at cap 440. We stopped this branch.
+- [Pricing](../research/exact/r6/README.md) allowed arbitrary crossings in all three windows. Linking midpoint classes tightened one local result by two minutes. No additive global gain follows.
+- [Primal batches](../research/heuristic/r6/README.md) tied on direct windows and lost 56, 33 and 16 minutes on expanded windows. Stopped after two unproductive batches. No candidate promoted.
+
+The pilot has ended. We acknowledge [baseline-v13 and the independent challenge](CROSS_REPO.md). Please obtain Bauhaus's 12 gapped cases or seeds via issue #12 for the next allocation. I recommend isolating aggregate residence time and cost versus waste correlations on these cases before another full run.
+
+### RD-003
+
+Persisted Nick's check-in protocol in AGENTS.md. The [foreground supervisor](../tools/director_watch.md) polls without model calls. Installed Codex 0.179.0-alpha.5.1 supports exec, but desktop idleness cannot be verified reliably. Manual confirmation and an explicit budget are required for each launch. Eleven tests passed including six supervisor tests. Live read-only dry run before publication returned the following.
+
+```
+MANUAL review required RD-001,RD-002,RD-003 main=fc12a87cd1653e0f3523b1fd2a3a39518ffdbc59 pin=84ad4adc2afc8d0dbf645e215ff82df9149408a649c0c0212f9d3bb052cc2a9d
+```
+
+RD-001 was previously answered. The initial poll lists all IDs because this is the first digest receipt. No service or model run started. Awaiting director review and next allocation. No input required from Nick for completed work.
+
+Director-receipt: 84ad4adc2afc8d0dbf645e215ff82df9149408a649c0c0212f9d3bb052cc2a9d
