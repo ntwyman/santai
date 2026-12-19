@@ -2,7 +2,7 @@
 
 **The full optimum is between 10,245,615,686 and 10,245,623,478 minutes inclusive.** The remaining 7,792 minutes are at most 0.761 parts per million of the optimum. This is a certificate of proximity. Full optimality is open.
 
-| Minutes | [Round 4](round4.json) | [Round 5](../../solutions/incumbent_metadata.json) | Gap closed |
+| Minutes | [Round 4](round4.json) | [Round 5](round5.json) | Gap closed |
 |---|---:|---:|---:|
 | Feasible score | 10,245,623,489 | 10,245,623,478 | 11 |
 | Lower bound | 10,245,612,350 | 10,245,615,686 | 3,336 |

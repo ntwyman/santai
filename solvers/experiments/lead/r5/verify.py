@@ -40,7 +40,7 @@ def main():
     if not __debug__:raise RuntimeError('Use Python with assertions enabled')
     inst=load_instance('data/santas_list_capacities.json')
     past=check('research/lead/round4.json',inst)
-    meta=check('solutions/incumbent_metadata.json',inst)
+    meta=check('research/lead/round5.json',inst)
     assert meta['bound_method']=='solvers.experiments.lead.r5.tokens.bound'
     assert meta['bound_cap']==2048
     test()

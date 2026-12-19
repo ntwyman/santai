@@ -44,5 +44,5 @@ if __name__ == '__main__':
     if '--round4' in sys.argv:
         verify(json.loads(Path('research/lead/round4.json').read_text()))
     else:
-        from .r5.verify import main
+        from .r6.verify import main
         main()

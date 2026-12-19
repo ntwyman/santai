@@ -8,15 +8,18 @@
   "dataset_sha256": "1cd1b759724c427dc7e862612b41a649c463fb92ae15f810b9c856d7cc9f778f",
   "prefix_length": 300000,
   "solver": "solvers.experiments.heuristic.target 4096",
-  "lower_bound_minutes": 10245615686,
-  "gap_percent": 7.605204253998406e-05,
+  "lower_bound_minutes": 10245616218,
+  "gap_percent": 7.085957394388125e-05,
   "runtime_seconds": 22.300769,
   "optimality": "not_proved",
   "solution_file": "solutions/santas_list_capacities_round5.json",
   "solution_sha256": "9d65501760a6050f6623d57b638fbe6f6a2c8a025c709eceda95307a8d56b48f",
   "bound_cap": 2048,
-  "bound_method": "solvers.experiments.lead.r5.tokens.bound",
+  "bound_method": "solvers.experiments.lead.r6.pilot.run",
   "reproduction": "research/lead/round5.sh",
   "runtime_scope": "preparation, subprocess, replay and validation",
-  "previous_incumbent": "research/lead/round4.json"
+  "previous_incumbent": "research/lead/round4.json",
+  "bound_mode": 2,
+  "bound_reproduction": "research/lead/round6.sh",
+  "previous_certificate": "research/lead/round5.json"
 }

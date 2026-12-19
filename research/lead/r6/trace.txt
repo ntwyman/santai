@@ -1,0 +1,5 @@
+# n K merges pools entries exits five_pound_reservations pounds_released_by_trimming lower_bound
+100 2048 0 0 0 0 1 0 941
+1000 2048 0 0 5 5 20 0 115230
+10000 2048 0 9 23 23 86 15 11271189
+300000 2048 0 251 692 692 3353 1015 10245615686

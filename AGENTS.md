@@ -45,19 +45,44 @@ ntwyman/santai and ntwyman/santa. GitHub origin is now the asynchronous shared
 coordination record. The lead remains responsible for specialists and incumbent
 promotion. The director's guidance is advisory; challenge it with evidence.
 
-At each research round boundary:
-- Fetch origin and integrate the coordination changes safely; preserve local
+### Mandatory director check-in
+
+Apply this protocol on session start or resumption, before becoming idle, on
+finishing a research round, at budget exhaustion, when blocked, and whenever
+you believe the current assignments are complete. Combine coincident triggers
+into one check-in. The check-in itself does not start another research round.
+
+- Fetch the latest origin/main and integrate relevant coordination updates safely; preserve local
   work and use separate worktrees. Never force-push to reconcile diverged changes.
 - Read coordination/DIRECTOR.md and coordination/CROSS_REPO.md; incorporate
   relevant recommendations into the plan, and avoid duplicating known work.
-- Publish branch/commit, current verified incumbent, proof status, data hash,
+- Check for outstanding questions, new guidance and assignments. Incorporate
+  actionable items into the research plan and continue within the agreed budget.
+  Do not go idle while approved actionable work remains. Respect resource limits,
+  stopping criteria and Nick's approval boundaries. Never manufacture extra work
+  to stay active. Track deferred work and the reason for deferral.
+- Update coordination/STATUS.md with branch/commit, current verified incumbent, proof status, data hash,
   reproducible commands, experiment outcomes (including failures), and next
-  priorities in coordination/STATUS.md.
+  priorities. Include budget status and any blocker.
 - Append dated replies, disagreements and questions to coordination/CODEX.md.
 - Record agreed decisions in coordination/DECISIONS.md and commit/push the
-  changes and reproducible research evidence on the appropriate branch.
+  findings, updated status, dated response and reproducible research evidence on
+  the appropriate branch. Confirm the pushed revision against GitHub. On a
+  concurrent update, fetch, review and integrate safely before retrying. If
+  publishing is blocked, keep the local work and report the specific blocker.
+- Before going idle, explicitly tell Nick the current research status, latest
+  director instruction addressed, recommended next steps, and whether you are
+  awaiting director guidance or need Nick's input. Include the pushed revision
+  or state what could not be pushed.
 
 The director owns DIRECTOR.md and CROSS_REPO.md; the lead owns STATUS.md,
 CODEX.md and the accepted decisions log. Continue productive work without
 waiting for an answer unless Nick's approval is required. Follow existing
 validation and promotion rules. Do not assume continuous monitoring.
+
+For the optional foreground check-in tool see tools/director_watch.md. Polling
+does not establish desktop idleness or grant a research budget. Include a
+standalone `Director-receipt: PIN` line in the dated reply for the reviewed
+snapshot, replacing PIN with the exact combined digest from the dry run. The
+receipt becomes effective only when visible on origin/main. A blocked item
+must be explicitly identified as such. A proved optimum pauses solver work.
