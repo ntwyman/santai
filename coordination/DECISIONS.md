@@ -31,3 +31,7 @@ Accept the [Round 7 certificate](../research/lead/round7.md) after two matching 
 ## D-006 — Stop targeted pooling pilot (2026-12-19)
 
 Keep the Round 7 certificate. The [fixed-cut gain](../research/exact/r8/README.md) on fixture 14 did not transfer to either canonical prefix. No full run justified. Require an explicit new ID for unattended allocations and Nick's one-time exclusive authorization per controller session.
+
+## D-007 — Finish the interrupted allocation once (2026-12-19)
+
+The supervisor failed before spawning Codex. Complete RD-006-R9 in the existing lead and reconcile only on both matching remote receipts. Keep Round 7's bound. Stop cumulative selector work after no canonical gain.

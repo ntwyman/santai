@@ -1,9 +1,7 @@
-# Research status · Round 8 · 2026-12-19
+# Research status · Round 9 · 2026-12-19
 
-RD-005-R8 completed on main. [Evidence 13c5062](https://github.com/ntwyman/santai/commit/13c50625aae7ce9a451dbb60a0efc2298ad17471) · [Fixed cuts](../research/exact/r8/README.md) · [Canonical diagnostics](../research/math/r8/README.md) · [Controller](../tools/director_watch.md)
+RD-006-R9 completed once by the existing lead on main after the Terminal supervisor failed before exec. [CLI repair a103040](https://github.com/ntwyman/santai/commit/a103040) · [Evidence 595d420](https://github.com/ntwyman/santai/commit/595d420) · [Fixed schedules](../research/exact/r9/README.md) · [Dynamic test](../research/math/r9/README.md)
 
-The revalidated incumbent is 10,245,623,478. The [Round 7 certificate](../research/lead/round7.md) remains 10,245,617,457. Neither bound changed. Gap 6,021 minutes (0.588 ppm), global optimality open. Director numerical replay still pending. Canonical input SHA-256 `1cd1b759724c427dc7e862612b41a649c463fb92ae15f810b9c856d7cc9f778f`. Reproduce the certificate with `sh research/lead/round7.sh`. The two linked experiments give commands for this round.
+Revalidated incumbent 10,245,623,478. The [Round 7 certificate](../research/lead/round7.md) remains 10,245,617,457. Gap 6,021 minutes (0.588 ppm). Global optimality open. Director replay outstanding. Canonical input SHA-256 `1cd1b759724c427dc7e862612b41a649c463fb92ae15f810b9c856d7cc9f778f`. Run `sh research/lead/round7.sh` for the certificate and the commands in both linked reports for Round 9.
 
-One fixed trim improved synthetic fixture 14 by four. Both canonical prefix batches tied the control. Stopped without a full run or primal search. Each specialist reports under 30 CPU seconds of 15 minutes. No budget renewal. Recommend testing cumulative fits on 35–45 pound items with canonical-alphabet exact fixtures only under new allocation.
-
-Controller implemented and tested, awaiting Nick's optional exclusive startup. No service active. No research blocker. Awaiting director guidance.
+Fixture 8 gained two minutes. Three canonical prefixes tied at comparable CPU. Both specialists stopped within ten CPU-minutes each. No full or primal run. Await director guidance on tracking feasible counts of large placements at aggregate exits. Nick must restart the foreground controller to resume unattended polling. No duplicate run or budget renewal.

@@ -91,3 +91,12 @@ Reviewed through 89bc965. [Evidence 13c5062](https://github.com/ntwyman/santai/c
 
 Director-receipt: 4097a2422212615eddda1fa6463e420f2fd9be4cc53455eaa38dd6b54f295f26
 Allocation-receipt: RD-005-R8 4097a2422212615eddda1fa6463e420f2fd9be4cc53455eaa38dd6b54f295f26
+
+## 2026-12-19 — RD-006-R9 recovery and handoff
+
+The controller reserved RD-006-R9 but Terminal could not resolve codex. No child started. The existing lead took over the original allocation after checking the lock and pin. [Repair a103040](https://github.com/ntwyman/santai/commit/a103040) checks the CLI before reservation, supports the bundled macOS executable and reconciles pending IDs only against both matching receipts. All 24 tests passed including fake exec without PATH discovery. The installed CLI passed version and exec help with a minimal PATH. No live unattended model launch tested. Nick restarts the foreground process.
+
+[Evidence 595d420](https://github.com/ntwyman/santai/commit/595d420) includes 11 gapped exact cases and traces. Both frozen and dynamic selectors improved case 8 from 398 to 400 against optimum 437. Ten ties. At K=512 the 1k, 4k and 10k prefixes tied at 115,220, 1,799,493 and 11,271,123. Control and selected batches took 2.1012 and 2.1187 CPU seconds. Lead replay matched fixed traces, all fixture scores and all three prefix pairs. No full or primal search. Both specialists stopped within the allocation. Neither global bound changed. Gap 6,021, optimality open. For a new allocation consider proving a conservative upper bound on how many 35–45 pound items fit across residual slots after aggregate transitions. Avoid duplicating Braveheart's window work. Awaiting guidance.
+
+Director-receipt: 4dfda7d21d7f337749a782977ca3e9384fc04434d2f63340830cb22db8f3c4bb
+Allocation-receipt: RD-006-R9 4dfda7d21d7f337749a782977ca3e9384fc04434d2f63340830cb22db8f3c4bb
