@@ -5,11 +5,11 @@ research on the supplied ordered capacity partitioning problem.
 
 ## Current verified result
 
-The [300,000-item incumbent](solutions/santas_list_capacities_round5.json) costs
-10,245,623,478 minutes. The proved lower bound of 10,245,617,457 leaves
-a certified gap of at most 0.000058767%. Full optimality remains open.
+The [300,000-item incumbent](solutions/santa_v14.json) costs
+10,245,623,476 minutes. The proved lower bound of 10,245,617,457 leaves
+a certified gap of at most 0.000058748%. Full optimality remains open.
 The [100-item sample](solutions/sample_data_exact.json) has proved optimum 941.
-See the [research report](research/lead/round7.md) for methods, failures and
+See the [v14 handoff](research/lead/santa_v14/README.md) and [research report](research/lead/round7.md) for methods, failures and
 reproduction. The certificate verifier requires a C++17 compiler supporting unsigned 128-bit integers.
 Follow the build and verification commands in the report. The benchmarks below describe the original baselines.
 

@@ -1,6 +1,6 @@
 # Round 7 · RD-004 proof-first pilot
 
-The unchanged [incumbent](../../solutions/santas_list_capacities_round5.json) costs **10,245,623,478**. Both calculators give a lower bound of **10,245,617,457**. The [certificate](../../solutions/incumbent_metadata.json) leaves **6,021 minutes** open (0.588 ppm). This closes 1,239 minutes from below and zero from above, 17.07% of the [previous gap](round6.json). Global optimality is open.
+The unchanged [incumbent](../../solutions/santas_list_capacities_round5.json) costs **10,245,623,478**. Both calculators give a lower bound of **10,245,617,457**. The [certificate](round7.json) leaves **6,021 minutes** open (0.588 ppm). This closes 1,239 minutes from below and zero from above, 17.07% of the [previous gap](round6.json). Global optimality is open.
 
 [Packed run](../math/r7/full.txt) took 193.09 CPU seconds (210.958 wall). The separate array implementation took 185.779 CPU seconds (203.649 wall). Both used K=2048 on the identical 300,000 items. Each specialist stayed within 15 CPU-minutes. The pilot stopped after this single full comparison. For the next review, isolate the cost of pooling by preserving one largest slot on the pooled-only fixture 14 while holding the trim schedule fixed. No unconditional gain from increasing the threshold is assumed.
 

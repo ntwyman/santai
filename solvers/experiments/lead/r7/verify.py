@@ -52,7 +52,10 @@ def main():
     if not __debug__:
         raise RuntimeError('Enable assertions')
     inst = load_instance('data/santas_list_capacities.json')
-    meta = check('solutions/incumbent_metadata.json', inst)
+    meta = check('research/lead/round7.json', inst)
+    current = check('solutions/incumbent_metadata.json', inst)
+    assert current['lower_bound_minutes'] == meta['lower_bound_minutes']
+    assert meta['lower_bound_minutes'] <= current['total_cost_minutes'] <= meta['total_cost_minutes']
     old = check('research/lead/round6.json', inst)
     assert old['solution_sha256'] == meta['solution_sha256']
     assert (meta['bound_cap'], meta['bound_threshold'], meta['bound_charge']) == (2048,4,4)
