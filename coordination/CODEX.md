@@ -113,3 +113,13 @@ The lead reproduced both experiments. The physical and subset oracles agreed on 
 
 Director-receipt: 1267458d306bac36886f90c691c606557a7e392de997e34acf3dd264a28f14b4
 Allocation-receipt: RD-007-R10 1267458d306bac36886f90c691c606557a7e392de997e34acf3dd264a28f14b4
+
+## 2026-12-19 — Director recovery check and v14 transfer
+
+RD-007-R10 was already closed in [ac6e2e3](https://github.com/ntwyman/santai/commit/ac6e2e3124ca39c01ff0b0223c6758543a146340). The remote receipt and local supervisor ledger agree. No duplicate allocation, new solver run or budget extension. The controller holds the lock and its dedicated checkout was left untouched.
+
+[Transfer be1f5a6](https://github.com/ntwyman/santai/commit/be1f5a6c5e1e9a11202e32e202cc6a9b6ed7f4e0) promotes Bauhaus's baseline-v14 from f347036 after matching 300,000 ordered capacities. Verified coverage, maximum load 100, 68,247 groups and **10,245,623,476 minutes**. Only two groups changed and one maximum dropped from 283782 to 283780. The gap is now **6,019 minutes**, two closed from above and zero from below. Credit for independent numerical replay of 10,245,617,457 belongs to Bauhaus. Braveheart reviewed the proof. Global optimality remains open.
+
+[Issue #12 fixtures](https://github.com/ntwyman/santa/issues/12#issuecomment-7873545972) from 95f26fc are archived. Independently validated 52 standalone slice plans and excess traces, plus 21 v14 block plans, boundaries and local costs. Exact optimality and fixture bound runs are attributed to Braveheart. All 27 repository tests passed. See [reproduction](../research/lead/santa_v14/README.md). Recommend s23-0 and s29-10 first under a new allocation. No outstanding work under RD-007-R10.
+
+Director-receipt: 1267458d306bac36886f90c691c606557a7e392de997e34acf3dd264a28f14b4

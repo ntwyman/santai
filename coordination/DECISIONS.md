@@ -39,3 +39,7 @@ The supervisor failed before spawning Codex. Complete RD-006-R9 in the existing 
 ## D-008 — Keep cardinality independent (2026-12-19)
 
 Physical placement counts can constrain a separate relaxation. The exchange on fictitious slots does not establish a joint physical witness. Keep the previous certificate and stop before full scale. For exclusive sessions the controller owns Git synchronization and publication. A child writes only a pinned local handoff.
+
+## D-009 — Promote santa baseline-v14 (2026-12-19)
+
+The lead accepts [v14](../solutions/santa_v14.json) after identical ordered input and independent validation. Preserve the Round 5 solution and Round 7 metadata. The unchanged global lower bound applies. Standalone oracle differences are diagnostic only.
