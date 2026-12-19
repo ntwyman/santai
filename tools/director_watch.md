@@ -44,6 +44,7 @@ for the first setup from the up-to-date repository.
 git worktree add -b codex/director-local ../santai-controller origin/main
 cd ../santai-controller
 python3 -m unittest tests.test_controller tests.test_director_watch -v
+python3 tools/director_watch.py --check-cli
 python3 tools/director_watch.py --https --dry-run
 ```
 
@@ -102,7 +103,24 @@ Git directory. It records pending intent before launch. Both standalone
 A failed run, crash, quota error or missing receipt blocks automatic starts,
 even across restarts. Inspect the ledger, Git status, local commits and
 remote replies. Resolve outstanding work manually and publish the pinned
-receipts with a clear outcome including any blocker. Only after verifying
-both on main and that no process remains, the operator can change that
-entry's status from pending-or-failed to pushed, retaining the ID and pin.
-Review any PAUSE before clearing it. No automatic retry or budget renewal.
+receipts with a clear outcome including any blocker. Run the following command after publishing the handoff.
+
+```sh
+python3 tools/director_watch.py --https --reconcile
+```
+
+It verifies both remote receipts against the local pending ID and pin before
+recording completion. It never starts a child, clears a failed allocation
+without receipts or renews the budget. Review any PAUSE before clearing it.
+The same verification runs at the next controller check.
+
+## CLI discovery
+
+The controller checks the CLI version and exec help at startup, before
+reserving an allocation. Test from the Terminal that will run it with
+`python3 tools/director_watch.py --check-cli`. This launches no model.
+The search order is an explicit absolute `CODEX_BIN` override, the codex
+executable on PATH, then the CLI bundled in /Applications/ChatGPT.app.
+An invalid override stops startup. If needed, set the override in that
+Terminal to the absolute path of your installed executable. No shell profile
+or new installation is required for the bundled version.

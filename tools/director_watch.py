@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import resource
+import shutil
 import signal
 import subprocess
 import time
@@ -118,9 +119,38 @@ class Monitor:
         return 'PUSHED '+label
 
 
+BUNDLED_CLI = Path('/Applications/ChatGPT.app/Contents/Resources/codex-cli/'
+                   'CodexCLI.app/Contents/MacOS/codex')
+
+
+def cli():
+    """Resolve from the operator's environment, including a Terminal without Codex on PATH."""
+    override = os.environ.get('CODEX_BIN')
+    if override:
+        path = Path(override).expanduser()
+        if not path.is_absolute():
+            raise ValueError('CODEX_BIN must be an absolute executable path')
+    else:
+        path = Path(shutil.which('codex') or BUNDLED_CLI)
+    if not path.is_absolute() or not path.is_file() or not os.access(path, os.X_OK):
+        raise FileNotFoundError('Codex CLI unavailable. Set CODEX_BIN to its absolute path '
+                                'and run --check-cli before starting.')
+    return str(path)
+
+
+def preflight():
+    path = cli()
+    version = subprocess.check_output([path,'--version'], text=True, timeout=15,
+                                      stdin=subprocess.DEVNULL).strip()
+    subprocess.run([path,'exec','--help'],check=True,timeout=15,stdin=subprocess.DEVNULL,
+                   stdout=subprocess.DEVNULL)
+    print('CLI',path,version,flush=True)
+    return path
+
+
 def launch(prompt, handle):
     # Keep the lock across an unexpected parent exit until the child exits.
-    return subprocess.run(['codex','exec',prompt],cwd=ROOT,stdin=subprocess.DEVNULL,
+    return subprocess.run([cli(),'exec',prompt],cwd=ROOT,stdin=subprocess.DEVNULL,
                           pass_fds=(handle.fileno(),)).returncode
 
 
@@ -190,7 +220,7 @@ def child(prompt, deadline, handle, stop, command=None):
     def expired(*args):
         raise TimeoutError('Controller deadline reached')
 
-    proc = subprocess.Popen(command or ['codex','exec',prompt], cwd=ROOT,
+    proc = subprocess.Popen(command or [cli(),'exec',prompt], cwd=ROOT,
         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         start_new_session=True, preexec_fn=cap_cpu, pass_fds=(handle.fileno(),))
     previous = signal.signal(signal.SIGALRM,expired)
@@ -227,10 +257,11 @@ def child(prompt, deadline, handle, stop, command=None):
 
 
 class Controller:
-    def __init__(self, directory, remote, run, runs, minutes, deadline, sync=prepare):
+    def __init__(self, directory, remote, run, runs, minutes, deadline, sync=prepare, check_cli=cli):
         self.directory, self.remote, self.run = directory, remote, run
         self.remaining, self.minutes, self.deadline = runs, minutes, deadline
         self.sync = sync
+        self.check_cli = check_cli
         self.pause = directory/'PAUSE'
         self.file = directory/'allocations.json'
         self.ledger = json.loads(self.file.read_text()) if self.file.exists() else {}
@@ -247,6 +278,18 @@ class Controller:
     def stopped(self):
         return self.pause.exists() or self.remaining<=0 or time.monotonic()>=self.deadline
 
+    def reconcile(self, item):
+        lines = item.replies.splitlines()
+        for prior, row in self.ledger.items():
+            if row['status']=='pushed':
+                continue
+            pin = row['pin']
+            if MARK+pin not in lines or f'Allocation-receipt: {prior} {pin}' not in lines:
+                return 'HOLD unresolved allocation '+prior
+            # Manual recovery can finish a failed launch. Never re-run it.
+            self.save(prior,pin,'pushed')
+        return None
+
     def step(self):
         if self.stopped():
             return 'STOP session limit or PAUSE'
@@ -254,8 +297,9 @@ class Controller:
         if paused(item):
             self.pause.touch()
             return 'STOP directive or certificate'
-        if any(row['status']!='pushed' for row in self.ledger.values()):
-            return 'HOLD unresolved allocation'
+        hold = self.reconcile(item)
+        if hold:
+            return hold
         spec = allocation(item)
         if not spec:
             return 'WAIT no allocation'
@@ -288,6 +332,7 @@ class Controller:
             'origin/main without force. If needed use the same HTTPS repo and installed gh '
             'credential helper. Append a dated CODEX.md response with both standalone lines:\n'
             +MARK+item.pin+'\n'+receipt)
+        self.check_cli()
         self.save(name,item.pin,'pending-or-failed')
         self.remaining -= 1
         self.next_poll = time.monotonic()+POLL
@@ -334,6 +379,8 @@ class Controller:
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--reconcile',action='store_true')
+    mode.add_argument('--check-cli',action='store_true')
     mode.add_argument('--controller',action='store_true')
     parser.add_argument('--confirm-exclusive',action='store_true')
     parser.add_argument('--runs',type=int)
@@ -354,11 +401,22 @@ def main():
         parser.error('Manual start requires confirmed exclusive idleness and 1–30 approved CPU minutes.')
     if args.retry and not args.start:
         parser.error('Retry requires a manual start.')
+    if args.check_cli or args.controller or args.start:
+        preflight()
+        if args.check_cli:
+            return
     directory=Path(git('rev-parse','--path-format=absolute','--git-common-dir'))/'director-watch'
     if args.dry_run:
         print(Monitor(directory,lambda:fetch(args.https),None).check(dry=True))
         return
     with lock(directory) as handle:
+        if args.reconcile:
+            checker = Controller(directory,None,None,0,0,0)
+            hold = checker.reconcile(fetch(args.https))
+            if hold:
+                raise SystemExit(hold)
+            print('No unresolved local allocations. No child started.')
+            return
         if args.controller:
             signal.signal(signal.SIGTERM,signal.default_int_handler)
             prepare(git('rev-parse','HEAD'))
@@ -402,5 +460,7 @@ def main():
 if __name__=='__main__':
     try:
         main()
+    except (OSError,ValueError,subprocess.SubprocessError) as exc:
+        raise SystemExit(f'HOLD {exc}. Inspect CLI, worktree and allocation receipts before restart.') from None
     except KeyboardInterrupt:
         print('Stopped.')

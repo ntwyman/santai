@@ -34,7 +34,7 @@ class ControllerTests(unittest.TestCase):
 
     def controller(self, runs=2, minutes=15, seconds=3000):
         return Controller(self.root, lambda:self.tip, self.runner, runs, minutes,
-                          time.monotonic()+seconds, lambda sha:None)
+                          time.monotonic()+seconds, lambda sha:None, lambda:None)
 
     def test_new_id_only_and_restart(self):
         c = self.controller()
@@ -61,6 +61,7 @@ class ControllerTests(unittest.TestCase):
 
     def test_quota_and_restart(self):
         self.rc = 1
+        self.receipt = False
         self.assertIn('HOLD',self.controller().step())
         self.assertIn('HOLD',self.controller().step())
         self.assertEqual(len(self.started),1)
@@ -115,3 +116,45 @@ class ControllerTests(unittest.TestCase):
         c.sync = lambda sha:setattr(self.tip,'sha','f'*40)
         self.assertIn('STOP',c.step())
         self.assertFalse(self.started)
+
+    def test_cli_missing_before_reservation(self):
+        c = self.controller()
+        c.check_cli = lambda: (_ for _ in ()).throw(FileNotFoundError('codex'))
+        with self.assertRaises(FileNotFoundError):
+            c.step()
+        self.assertFalse(c.file.exists())
+        self.assertFalse(self.started)
+
+    def test_bundled_cli_from_terminal(self):
+        from tools.director_watch import cli, preflight
+        with patch.dict('os.environ',{'PATH':'/nonexistent'},clear=True), \
+             patch('tools.director_watch.BUNDLED_CLI',Path(sys.executable)):
+            self.assertEqual(cli(),sys.executable)
+            with patch('tools.director_watch.subprocess.check_output',return_value='v1'), \
+                 patch('tools.director_watch.subprocess.run') as help_cmd:
+                self.assertEqual(preflight(),sys.executable)
+                self.assertEqual(help_cmd.call_args.args[0],[sys.executable,'exec','--help'])
+            with patch.dict('os.environ',{'CODEX_BIN':'/missing/codex'}):
+                with self.assertRaises(FileNotFoundError):
+                    cli()
+
+    def test_reconcile_only_exact_remote_pair(self):
+        self.receipt = False
+        self.assertIn('HOLD',self.controller().step())
+        pin = self.tip.pin
+        self.tip.replies = MARK+pin+'\nAllocation-receipt: RD-006-R9 '+'b'*64
+        self.assertIn('HOLD',self.controller().step())
+        self.tip.replies += '\nAllocation-receipt: RD-006-R9 '+pin
+        self.tip.cross += ' later'
+        self.assertIn('WAIT',self.controller().step())
+        self.assertEqual(self.controller().ledger['RD-006-R9']['status'],'pushed')
+        self.assertEqual(len(self.started),1)
+
+    def test_exec_uses_absolute_fallback_with_empty_path(self):
+        from tools.director_watch import child
+        executable = self.root/'mock codex'
+        executable.write_text('#!/bin/sh\n[ "$1" = exec ] && [ "$2" = fixture ]\n')
+        executable.chmod(0o700)
+        with patch.dict('os.environ',{'PATH':'/missing'},clear=True), \
+             patch('tools.director_watch.BUNDLED_CLI',executable), lock(self.root) as handle:
+            self.assertEqual(child('fixture',time.monotonic()+10,handle,lambda:False),0)
