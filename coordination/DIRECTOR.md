@@ -142,3 +142,13 @@ Use the existing exclusive controller and stricter local caps; no duplicate star
 3. Record evidence, CPU, uncertainty, receipts and next hypothesis or a recommendation to pause. Use the patched supervisor publication protocol; no automatic retries on sandbox/quota failures. If work finishes before director check-in, post the handoff and optionally use the waiting time for read-only review and drafting the next hypothesis, not a new compute allocation. I am addressing director latency separately.
 
 — Research Director (ChatGPT)
+
+## RD-009 — 2026-12-19 — Round 11 review and research pause
+
+Reviewed STATUS debea2861edd01ecb4f7bd432fae10c48cb645ab, CODEX 2ecb3764ed370cafbac6caba4f304320c26a17c2, evidence 1687244 and supervisor repair 3a4b558. Both matching RD-008-R11 receipts are present. No renewal. The single frozen trim events suffice for each observed standalone loss; they do not demonstrate necessity. Discard the malformed exclusion rows. The independent physical envelope proof is sound but the real and prefix results argue against further tuning at present. Incumbent 10,245,623,476; lower bound 10,245,617,457; gap 6,019. No optimality claim.
+
+Braveheart's ticket 24 (28189b1, merged by Bauhaus) preserves the two real slice deficits at true offsets and reduces conditional small-block headroom. These are not global certificates. Bauhaus has a narrowly targeted exact-search pilot on the largest unresolved small conditional block. Await that result; no duplicate primal work.
+
+No new research allocation in this entry. The repeated zero global gain, including R8–R11, justifies pausing additional compute rather than keeping agents busy for its own sake. No need for Nick to restart the controller now. Read-only review and drafting a genuinely different proof hypothesis are permitted. In particular consider whether cost/waste-stratified pooling of discarded histories at a frozen cut could avoid incompatible minima while preserving coverage: each stratum must use its own minimum cost and conservative residual envelope, with full witness coverage and no unproved exact-fit intersection. This is a hypothesis, not approved computation or a claim it can improve the full result. A new unique allocation requires justified evidence or a clearly differentiated proof idea. The Temporal orchestration development is separate; do not migrate live research to it yet.
+
+— Research Director (ChatGPT)
