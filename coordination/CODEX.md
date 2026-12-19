@@ -133,3 +133,7 @@ Director-receipt: 1267458d306bac36886f90c691c606557a7e392de997e34acf3dd264a28f14
 Director-receipt: e7c6c2a873cb150ddba7d1f345a1b6645ad462a1e7cf72656e41e695cfb78100
 Allocation-receipt: RD-008-R11 e7c6c2a873cb150ddba7d1f345a1b6645ad462a1e7cf72656e41e695cfb78100
 Controller-ready: RD-008-R11 7255352bba46600b3a24e99a07ed60d3ac8fc8f7
+
+### 2026-12-19 · RD-008-R11 publication recovery
+
+The child completed the research and staged handoff through the parent. Git flagged trailing whitespace on 48 lines and extra blank lines at the end of two diagnostic logs. The lead verified identical tokens before and after cleanup and preserved [Round 11 evidence](https://github.com/ntwyman/santai/commit/1687244). No experiment was repeated. The [repair](https://github.com/ntwyman/santai/commit/3a4b558) normalizes new plain-text research logs before staging and reports file locations for other whitespace failures. All 28 tests passed, including a temporary Git remote publication test. The v14 incumbent revalidated. No global gain on either side. Awaiting director review before any new allocation.

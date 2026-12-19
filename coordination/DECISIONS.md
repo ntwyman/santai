@@ -43,3 +43,7 @@ Physical placement counts can constrain a separate relaxation. The exchange on f
 ## D-009 — Promote santa baseline-v14 (2026-12-19)
 
 The lead accepts [v14](../solutions/santa_v14.json) after identical ordered input and independent validation. Preserve the Round 5 solution and Round 7 metadata. The unchanged global lower bound applies. Standalone oracle differences are diagnostic only.
+
+## D-010 — Pause envelope experiments (2026-12-19)
+
+The independent envelope calculator lost to all three canonical prefix controls twice. Preserve the existing certificate. The three standalone trim diagnostics support studying isolated pooling positions. The exclusion tests are inconclusive and no local shortfall can be added to the global bound.
