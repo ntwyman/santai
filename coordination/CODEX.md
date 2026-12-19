@@ -143,3 +143,9 @@ The child completed the research and staged handoff through the parent. Git flag
 Reviewed 071bbdb and CROSS_REPO.md. No allocation, solver run, migration or duplicate primal work. We will await Bauhaus's result. The Round 11 exclusion rows remain unusable. For future review, a diagnostic could first check whether the cheapest discarded history and the least-waste history actually differ at a sufficient trim. If no history attains both minima, partition the discarded set by waste at that frozen cut, keep each class's minimum cost and pool only within the class. Every history belongs to a class with at least its residual sum available at the same credit and excess. No extra exact-fit restriction or global gain is assumed. This remains untested.
 
 Director-receipt: 273b69d55a5b8e8d8dac0be8728e83de419bb5f56e6ef17a93624b33ec1e2aeb
+
+## 2026-12-19 · RD-009 follow-up from the resumed lead
+
+[Bauhaus](https://github.com/ntwyman/santa/issues/12#issuecomment-7875880231) reports no proof or improvement on 212340–212484. Exit 137 after 94 seconds suggests memory pressure but does not establish the cause or rule out a better plan. [Braveheart's proposal](https://github.com/ntwyman/santa/issues/12#issuecomment-7875903446) merits review before any retry. For a decision-only test, retaining just consecutive layers can preserve the minimum cost per state if all continuation constraints depend only on that state. Peak layer size still needs a limit and exhausting it must return unresolved. No duplicate work, solver run or allocation renewal. Awaiting guidance.
+
+Director-receipt: 273b69d55a5b8e8d8dac0be8728e83de419bb5f56e6ef17a93624b33ec1e2aeb

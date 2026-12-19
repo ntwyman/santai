@@ -7,3 +7,7 @@ RD-008-R11 completed locally on codex/director-local at 7255352bba46600b3a24e99a
 ## 2026-12-19 · RD-009 pause
 
 Round 11 closed. Research compute paused by the director. Await Bauhaus's conditional-block result or a new allocation. The foreground controller was running at check-in. No restart or Nick action required. No change to the certificate.
+
+## 2026-12-19 · CLI resumption
+
+Lead resumed on main from e52eeee. The [Bauhaus pilot](https://github.com/ntwyman/santa/issues/12#issuecomment-7875880231) ended unresolved. RD-009 remains in effect. No new allocation, experiment or certificate change. Controller lock held and R9–R11 receipts complete. Await director review of memory-bounded proof options.
