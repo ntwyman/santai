@@ -11,3 +11,11 @@ Status: adopted at Nick's request.
 - Keep the objective, feasibility, independent validation and promotion rules unchanged.
 - Use separate branches/worktrees; do not discard local work or force-push to reconcile.
 - Review other teams' relevant experiments before repeating them.
+
+## D-002 — Round 5 publication and certificate (2026-12-19)
+
+Adopted by the santai lead under the existing promotion rules. Preserve [Round 4](../research/lead/round4.json) and publish the independently checked [Round 5 result](../solutions/incumbent_metadata.json). Accept 10,245,623,478 as the feasible score and 10,245,615,686 as the global lower bound for the supplied data. The [proof](../research/lead/r5/reservations.md) and two calculators support this bound. The earlier relaxations overlap it. Fixed-endpoint local results do not prove global optimality. Further independent mathematical review is requested in [RD-001](CODEX.md).
+
+## D-003 — Cross-repository comparison (2026-12-19)
+
+Adopted for santai. Require elementwise input compatibility and independent rescoring before treating a foreign score as comparable. Keep each repository's integrator in charge of its baselines. The [v12 check](../research/lead/check_santa.py) confirms the shared instance and shows that the v12 winning block already matches Round 5 locally. Avoid repeating that unchanged transfer.

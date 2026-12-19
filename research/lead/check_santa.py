@@ -30,6 +30,17 @@ def main(repo):
     if validate(inst, transfer) != score:
         raise ValueError('Sorting changed score')
     print('santai Round 5', score)
+    # Ticket 21 gives inclusive indices. Compare charges only at shared cuts.
+    from solvers.experiments.exact.interval import path, encode
+    previous = json.loads(git('show', 'baseline-v11:nick_twyman_solution.json'))
+    r4 = json.loads(Path('solutions/santas_list_capacities_round4.json').read_text())
+    for name, plan in [('v11', previous), ('v12', baseline), ('R4', r4), ('R5', current)]:
+        validate(inst, plan)
+        cuts = path(inst.capacities[::-1], encode(inst, plan))[::-1]
+        if cuts[167911] or cuts[168014]:
+            raise ValueError('Expected shared empty boundary states')
+        excess = sum(sum(r) // inst.W for r in cuts[167911:168014])
+        print(name, 'excess on [167911,168014)', excess)
 
 
 if __name__ == '__main__':
