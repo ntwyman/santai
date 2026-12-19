@@ -36,6 +36,7 @@ class PublicationTests(unittest.TestCase):
         self.name = 'RD-008-R11'
         self.approve = True
         self.unexpected = False
+        self.bad_source = False
         self.controller = watch.Controller(root,self.snapshot,self.worker,1,10,
             time.monotonic()+600,lambda sha:None,lambda:None,
             lambda item,name:watch.publish_handoff(item,name,False))
@@ -50,6 +51,9 @@ class PublicationTests(unittest.TestCase):
         report = self.repo/'research/math/r11'
         report.mkdir(parents=True)
         (report/'README.md').write_text('Evidence\n')
+        (report/'trace.txt').write_bytes(b'1  2 3 \n\n4 5\t\n\n')
+        if self.bad_source:
+            (report/'check.py').write_bytes(b'pass  \n')
         (self.coord/'STATUS.md').write_text('Complete\n')
         with (self.coord/'CODEX.md').open('a') as out:
             if self.approve:
@@ -63,6 +67,8 @@ class PublicationTests(unittest.TestCase):
         self.assertTrue(self.controller.step().startswith('PUSHED'))
         self.assertNotEqual(self.start,self.snapshot().sha)
         self.assertTrue(self.snapshot().answered())
+        self.assertEqual((self.repo/'research/math/r11/trace.txt').read_bytes(),
+                         b'1  2 3\n\n4 5\n')
         self.assertFalse(watch.git('status','--porcelain'))
         self.assertEqual(self.controller.ledger[self.name]['status'],'pushed')
 
@@ -79,3 +85,10 @@ class PublicationTests(unittest.TestCase):
             self.controller.step()
         self.assertEqual(self.start,self.snapshot().sha)
         self.assertFalse(watch.git('diff','--cached','--name-only'))
+
+    def test_code_whitespace_still_holds_with_path(self):
+        self.bad_source = True
+        with self.assertRaisesRegex(ValueError,'check.py:1: trailing whitespace'):
+            self.controller.step()
+        self.assertEqual(self.start,self.snapshot().sha)
+        self.assertEqual((self.repo/'research/math/r11/check.py').read_bytes(),b'pass  \n')

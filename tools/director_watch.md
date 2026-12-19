@@ -96,7 +96,11 @@ DECISIONS.md may be appended. Other changes are limited to new UTF-8 files
 directly under research/ or solvers/experiments/ followed by the specialist
 (lead, math or exact) and round directory (for example math/r11/).
 Allowed extensions are md, txt, json, csv, py, cpp, h and hpp. The total
-handoff limit is 8 MiB. Unexpected changes, pre-staged files, missing
+handoff limit is 8 MiB. Before staging newly generated research .txt logs,
+the controller strips trailing spaces and tabs and removes extra blank
+lines at the end. It retains internal spacing. Source and Markdown files
+remain unchanged. Git still checks the entire staged diff for whitespace
+errors and reports up to three offending locations. Unexpected changes, pre-staged files, missing
 approval, a changed tip or a failed push stop publication for review.
 Inspect `git status -sb`, `git diff` and `git diff --cached` before recovery.
 Preserve unfinished work. Do not delete the ledger or reset the checkout.

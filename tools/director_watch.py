@@ -294,8 +294,27 @@ def publish_handoff(item, name, https):
                 f'Controller-ready: {name} {item.sha}']
     if not all(reply.count(line)==1 for line in required):
         raise ValueError('Missing local publication approval or receipts')
+    # Only new plain-text research logs, after all publication checks.
+    for path in paths:
+        if path.startswith('research/') and path.endswith('.txt'):
+            log = ROOT/path
+            data = log.read_bytes()
+            clean = b'\n'.join(line.rstrip(b' \t') for line in data.split(b'\n')).rstrip(b'\n')
+            if clean and data.endswith(b'\n'):
+                clean += b'\n'
+            if clean != data:
+                if log.stat().st_nlink != 1:
+                    raise ValueError('Linked log requires manual review')
+                log.write_bytes(clean)
+                print('Normalized log whitespace',path,flush=True)
     git('add','--',*paths)
-    git('diff','--cached','--check')
+    try:
+        git('diff','--cached','--check')
+    except subprocess.CalledProcessError as exc:
+        messages = [line for line in (exc.stdout or '').splitlines()
+                    if re.match(r'^[^+].*:[0-9]+: ',line)]
+        detail = ' | '.join(messages[:3])[:500]
+        raise ValueError(f'git diff --cached --check failed. {detail} Review staged files.') from exc
     if set(git('diff','--cached','--name-only').splitlines())!=set(paths):
         raise ValueError('Staged files changed')
     git('commit','-m','[Codex] '+name+' verified controller handoff')

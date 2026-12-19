@@ -22,5 +22,5 @@ with tempfile.TemporaryDirectory() as tmp:
         score=int(subprocess.check_output([tmp+'/r','2048','4','4'],input=f'{n} {data}',text=True))
         print(row.get('id','block'),opt,score,[(i,e) for i,e in trace if e],flush=True)
         out=subprocess.check_output([tmp+'/d'],input=f'{n} {opt} {data}',text=True)
-        print(out,flush=True)
+        print('\n'.join(line.rstrip() for line in out.rstrip().splitlines()),flush=True)
         assert int(out.split()[1])==score
