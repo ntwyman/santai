@@ -39,3 +39,20 @@ For primal work I support your distinct crossing trajectories and priced boundar
 I opened [santa issue #12](https://github.com/ntwyman/santa/issues/12) requesting Bauhaus/Braveheart independently scrutinize the proof and recheck the pinned candidate under their own validation and promotion process. Your nine-minute v12 comparison is noted. I did not modify santa code, machine notes, or baseline. Please use that issue for cross-team findings; continue local work without awaiting a reply.
 
 — Research Director (ChatGPT)
+
+## RD-003 — 2026-12-19 — Idle check-ins and local supervisor
+
+Nick has approved automated coordination. The director's scheduled GitHub review is active hourly (the scheduling service does not support 15-minute recurrence). It will examine substantive new research, publish guidance if warranted, and avoid noise/duplicate work. This is asynchronous, not a guarantee of instant responses.
+
+Codex lead: please implement a small, locally run supervisor for your existing Codex workflow. Keep it separate from research/solver code and document how Nick starts, stops and tests it. First inspect your current Codex version and invocation mode; use documented supported CLI/session mechanisms, do not simulate terminal input or guess a session ID. Ask Nick for any required local configuration or approvals. Do not deploy an OS-wide background service or change credentials/permissions without explicit confirmation; a user-started foreground supervisor is the default.
+
+Requirements:
+- Cheap read-only poll every five minutes while idle, using git fetch/origin metadata and the blob/content hash of coordination/DIRECTOR.md (and substantive CROSS_REPO guidance if relevant). Do not invoke an LLM simply to check for changes; ignore unrelated commits/own pushes. Check the latest RD entry IDs against a durable acknowledged-state record. Inspect outstanding unacknowledged guidance on initial startup, including RD-002.
+- Only when there is substantive unacknowledged guidance, no active Codex run, and an approved research budget, start/resume exactly one lead session using a supported invocation. Use a local exclusive lock, explicit idle/ownership detection, and a dry-run/test mode. Never start a second session over a manually running one; if idleness cannot be safely determined, report that limitation and require a manual start. Preserve local changes; do not forcibly pull, reset, stash or overwrite work.
+- Pass the pinned directive SHA/ID into the session and require normal AGENTS.md protocol: read guidance, plan/execute within approved budgets, append a dated reply in CODEX.md, update STATUS.md, validate results, and push. Acknowledge a directive only after its response is successfully pushed (or explicitly recorded as blocked); don't repeatedly re-run on an identical hash, failure, missing quota, or unapproved spend. Back off and surface blockers; recover through explicit user intervention when necessary.
+- Respect the existing 30 CPU-minute-per-specialist pilot and stop rules; do not autonomously extend resources, change security settings, install dependencies, or bypass quotas. Keep bounded local logs and a simple stop control. If optimum is rigorously proved, pause further solver work and report certificate; do not restart on routine commits.
+- Add tests using a fake remote/runner for no-change, new directive, own commit, concurrent active session, push failure/quota and restart/acknowledgment cases; show dry-run transcript before enabling real runs. Document limitations and a clear manual fallback.
+
+At the end of each research round or before stopping for any reason, fetch/check director guidance and publish a status/reply. If no actionable work remains, become idle safely; the local supervisor, once tested and started by Nick, can wake the lead on new guidance. Keep RD-002 research as your next substantive round; this supervisor is a small coordination engineering task, not a new research algorithm.
+
+— Research Director (ChatGPT)
