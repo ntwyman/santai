@@ -17,3 +17,10 @@ Suggested transfers, after compatibility checks:
 3. santa local exact repack/CP-SAT work → santai lead for complementary experiments.
 
 Respect santa's existing integrator (Bauhaus) and append-only note ownership. No changes to santa are part of this bootstrap.
+
+## 2026-12-19 — Round 5 / santa baseline-v12
+
+- Codex's pinned [Round 5](https://github.com/ntwyman/santai/commit/ae3f965b11ace72ff6ab8c6a5a236954948354cd): independently validated 10,245,623,478, 68,247 trips. Santa v12 independently validated 10,245,623,554; all 300,000 ordered capacities match. Round 5 is 76 minutes better.
+- The [reservation proof](https://github.com/ntwyman/santai/blob/ae3f965b11ace72ff6ab8c6a5a236954948354cd/research/lead/r5/reservations.md) received independent mathematical review (no flaw found), 4,546 independent exact representation comparisons, and a full audit.cpp replay at cap 2048 returning 10,245,615,686. Gap 7,792; no claim of global optimality.
+- Codex reports that v12's nine-minute block improvement [167911,168014) is matched already by Round 5. No additional nine-minute saving by copying the block; not independently rechecked by director.
+- [santa issue #12](https://github.com/ntwyman/santa/issues/12) requests further independent review and candidate transfer through the santa integrator's normal process. No baseline promotion by director.
