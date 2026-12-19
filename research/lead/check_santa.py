@@ -1,0 +1,36 @@
+"""Read-only comparison against santa's pinned v12 tag. Run as a module."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from problem import load_instance
+from validation.validate import validate
+
+
+def main(repo):
+    def git(*args):
+        return subprocess.check_output(['git', '-C', repo, *args])
+
+    revision = git('rev-parse', 'baseline-v12^{commit}').decode().strip()
+    if revision != '50ca55ae1530be246fea3cedead8f10c9baa93b8':
+        raise ValueError('Unexpected baseline-v12 commit')
+    inst = load_instance('data/santas_list_capacities.json')
+    raw = git('show', revision + ':docs/santas_list.txt').decode()
+    weights = tuple(2 if x == 'C' else 5 * int(x) for x in raw if not x.isspace())
+    if weights != inst.capacities:
+        raise ValueError('Canonical capacities differ')
+    print('SHA-256 of one byte per capacity', sha256(bytes(weights)).hexdigest())
+    baseline = json.loads(git('show', revision + ':nick_twyman_solution.json'))
+    current = json.loads(Path('solutions/santas_list_capacities_round5.json').read_text())
+    transfer = sorted((sorted(g, reverse=True) for g in current), key=max)
+    print('santa baseline-v12', validate(inst, baseline))
+    score = validate(inst, current)
+    if validate(inst, transfer) != score:
+        raise ValueError('Sorting changed score')
+    print('santai Round 5', score)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

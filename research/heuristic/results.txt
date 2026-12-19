@@ -1,0 +1,7 @@
+exact matches 21 104 worst loss 49
+data/sample_data.json 0ab8c11f92801b3b070dd52d71530f0112cf33aafc5d5e99cf071ff6fcfbd92c
+100 80 {'valid': True, 'items': 100, 'groups': 18, 'total_weight': 1779, 'total_cost_minutes': 995} 932 0.00013591605238616467 5f7fa8d67d79061df3246fd21154e81f893a0ba618bf0981c72fed354c5cfd44
+data/santas_list_capacities.json 1cd1b759724c427dc7e862612b41a649c463fb92ae15f810b9c856d7cc9f778f
+1000 80 {'valid': True, 'items': 1000, 'groups': 233, 'total_weight': 23258, 'total_cost_minutes': 115797} 115091 0.0005955828819423914 1dc3a1fa92583ab929e6bd4b642fc5ef280f6e1fdb67c858ab6ae9d77092b6d0
+10000 80 {'valid': True, 'items': 10000, 'groups': 2252, 'total_weight': 225169, 'total_cost_minutes': 11277713} 11269852 0.005669208941981196 c7687da15232316f33f76fa7db21a3962f2598ec7bcc9787482ac5e41642bb31
+300000 80 {'valid': True, 'items': 300000, 'groups': 68252, 'total_weight': 6824638, 'total_cost_minutes': 10246520770} 10245575846 0.28376991697587073 ca9be3c0f0640d91fa9dd41c7b7110527061c12b0d311d3386c71b4b114a0f31

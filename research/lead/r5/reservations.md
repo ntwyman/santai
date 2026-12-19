@@ -1,0 +1,31 @@
+# Reserving capacity for twos
+
+This proof uses the supplied alphabet, positive sizes, W=100, L=3, n≤300,000. All sizes except 2 are multiples of five. The order and every index are retained. See [production calculator](../../../solvers/experiments/lead/r5/tokens.cpp) and [array-based audit](../../../solvers/experiments/lead/r5/audit.cpp).
+
+## Exact change of representation
+
+In descending index order, place ordinary items as usual. On a 2, use an existing prepaid delivery if one remains. Otherwise choose a reservation of 5 pounds covering two deliveries or 10 pounds covering five. Place the reservation like an item. It covers the current delivery first. Surplus at the very end can expire. The reservation is attached to a particular group. Later covered items belong to that same group. Thus an unrelaxed path expands to a feasible partition, preserves its openings and never exceeds capacity.
+
+Conversely, fix any actual partition. In a group containing t twos, replace each complete five twos by one 10-pound reservation. For a remainder of one or two use one 5-pound reservation, and for three or four use one 10-pound reservation. Their total weight is exactly 5 ceil(2t/5). This fits because after all ordinary items the remaining capacity is divisible by five.
+
+List all reservations in decreasing order of their groups' original maxima. When the scan needs a new reservation take the next from this list. At index i, reservations from groups with maximum at least i cover at least the number of twos in the suffix starting at i, by construction. If another reservation is needed, all previous ones have been consumed exactly, so this next one must still be in that portion of the list. It is therefore placed no higher than its original group's maximum. Keep ordinary items with their groups. Unused reservations and empty groups may disappear. The number of groups opened at every suffix can only decrease. Together the two directions prove equality of the unrestricted optima. No constraint requires twos in an arbitrary supplied partition to have already been batched this way.
+
+## Relaxation and induction
+
+Use the [suffix identity](../../lower_bounds.md). At a suffix let B be the volume count using original sizes, S its original total weight, s=100B−S and e the number of openings in excess of B. Let r in 0 through 4 count prepaid deliveries still available. Active residuals are stored in units of five pounds. Their sum cannot exceed
+
+    floor((s + 100e − 2r) / 5).
+
+Indeed unused space plus the weight of prepaid deliveries plus any rounding waste equals total physical slack. The inequality remains valid after pooling. On a covered two, r and original slack fall by one delivery and two pounds respectively. On a new reservation the new credit is one or four, and the reservation consumes exactly one or two units. Hence the invariant also holds for subsequent relaxed transitions. Total excess cannot be negative.
+
+Follow a feasible future plan for an optimum. Retain a simulated history whose accrued excess plus the remaining plan's weighted excess is no larger. Positive residuals can be fictitious bundles after pooling. A group opening increases e by one before subtracting the rise of B. Every other action only subtracts that rise. Charge destination e once, or four times at index zero. For each reservation choice or ordinary item, if a slot fits exactly, the [exact-fill exchange](../../math/force.md) applies to that fixed future sequence of ordinary items and reservations. Move the matching slot's future contents to the item's previous place. Their total fits. A new opening may be delayed or dropped, the prepaid schedule is unchanged, and no suffix count increases. Covered twos need no assignment action.
+
+* Keep ten sorted slots. Merge the smallest two when an eleventh would be required. Combining residuals allows every former assignment. Equal states retain the cheaper history, which can use the same future plan.
+* At levels 0, 1 and 2, when more than K states are generated, keep costs strictly below the Kth smallest. For each credit value among the rest use the cheapest removed cost and pool to one slot of the size in the displayed formula. This may release rounding waste and thus relaxes capacity. It never excludes a former continuation.
+* For e≥3 keep just the minimum history charge and allow staying there at charge three per step with the endpoint multiplier. The only exit to tracked levels is to e=2 when B rises. At this exit allow all five credits and the corresponding fully pooled slot. This includes the witness's credit and provides sufficient capacity. No actual future plan must have belonged to the cheapest history for that replacement to be safe.
+
+By induction the smallest terminal charge plus the original volume bound is a lower bound. None of these relaxations constructs a feasible real path. The independent audit uses explicit arrays, a different hash, a different expansion order and volume summed over suffixes. Both use signed 64-bit objectives. For e≤2 the largest possible slot is 59 units, so ten 6-bit digits plus four credit bits fit 64 bits. Excess charges are bounded by 3(n+3). After trimming there are at most K+4 states per level, and each generates at most 22 successors across levels. For any one destination at most two source levels contribute, one opening and one fitting, so the table with at least 64(K+8) slots suffices. Expected time O(nK), memory O(n+K) under usual hashing and selection assumptions.
+
+## Tests and alternatives
+
+The production driver tests 163 tiny cases including remainders and exact capacity (seed 559). The separate verifier uses 143 exact checks and 40 longer cross-implementation comparisons (seed 123487). Caps 512 and 2048 yielded 37,651 and 39,840 extra minutes over volume. See [measurements](tokens2048.log). Tracking the accumulated one-pound waste from 5-pound reservations separately in ledger.cpp gave 37,643 at cap 512, eight less than the comparable basic run. That exploratory variant forgets five pounds of waste on reaching fifteen, preserves the residue modulo five and uses more distinct states. Changed pooling times can offset the tighter waste rule. It is not used for the certificate.

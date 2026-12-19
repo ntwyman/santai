@@ -1,0 +1,23 @@
+{
+  "valid": true,
+  "items": 300000,
+  "groups": 68247,
+  "total_weight": 6824638,
+  "total_cost_minutes": 10245623820,
+  "dataset": "santas_list_capacities.json",
+  "dataset_sha256": "1cd1b759724c427dc7e862612b41a649c463fb92ae15f810b9c856d7cc9f778f",
+  "prefix_length": 300000,
+  "solver": "solvers.experiments.lead.splice",
+  "lower_bound_minutes": 10245608823,
+  "gap_percent": 0.00014637490323009183,
+  "runtime_seconds": 3.456679,
+  "optimality": "not_proved",
+  "solution_file": "solutions/santas_list_capacities_splice.json",
+  "solution_sha256": "529366d4ff273cec6f976afc93bb12e3c89bef57c7a96e9a3d1d7ab0d8eae219",
+  "bound_cap": 512,
+  "bound_method": "solvers.experiments.exact.bundle.bound",
+  "reproduction": "research/lead/reproduce.sh",
+  "runtime_scope": "splice including loading candidate paths and validation, excludes path generation",
+  "bound_mode": 4,
+  "bound_depth": 3
+}

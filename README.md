@@ -3,6 +3,16 @@
 A self-contained, standard-library Python starter repository for agent-based
 research on the supplied ordered capacity partitioning problem.
 
+## Current verified result
+
+The [300,000-item incumbent](solutions/santas_list_capacities_round5.json) costs
+10,245,623,478 minutes. The proved lower bound of 10,245,615,686 leaves
+a certified gap of at most 0.000076053%. Full optimality remains open.
+The [100-item sample](solutions/sample_data_exact.json) has proved optimum 941.
+See the [research report](research/lead/round5.md) for methods, failures and
+reproduction. The certificate verifier requires a C++17 compiler.
+Follow the build and verification commands in the report. The benchmarks below describe the original baselines.
+
 ## Quick start
 
 Python 3.10+ (no external dependencies). Run from this directory:

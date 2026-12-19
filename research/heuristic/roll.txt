@@ -1,0 +1,15 @@
+exact matches 38 104 worst loss 21
+data/sample_data.json 0ab8c11f92801b3b070dd52d71530f0112cf33aafc5d5e99cf071ff6fcfbd92c
+100 50 {'valid': True, 'items': 100, 'groups': 18, 'total_weight': 1779, 'total_cost_minutes': 954} 932 0.0002140828873962164 9275a4d73a4d8df164a966295152a98c25ec279e2c67fe4e6a9a45efd24cfd37
+100 100 {'valid': True, 'items': 100, 'groups': 18, 'total_weight': 1779, 'total_cost_minutes': 954} 932 0.00021912483498454094 9275a4d73a4d8df164a966295152a98c25ec279e2c67fe4e6a9a45efd24cfd37
+100 0 {'valid': True, 'items': 100, 'groups': 18, 'total_weight': 1779, 'total_cost_minutes': 954} 932 0.00020954199135303497 9275a4d73a4d8df164a966295152a98c25ec279e2c67fe4e6a9a45efd24cfd37
+data/santas_list_capacities.json 1cd1b759724c427dc7e862612b41a649c463fb92ae15f810b9c856d7cc9f778f
+1000 50 {'valid': True, 'items': 1000, 'groups': 233, 'total_weight': 23258, 'total_cost_minutes': 115498} 115091 0.0029002910014241934 e23172b4224140d18da3d8f4938992162f1ad41b281e945443dd3f3522f68061
+1000 100 {'valid': True, 'items': 1000, 'groups': 233, 'total_weight': 23258, 'total_cost_minutes': 115485} 115091 0.002909917151555419 2c4d37e970b7214ef60232ec37bf220d627e4a012bfd10e063cb127ee8d6c3ff
+1000 0 {'valid': True, 'items': 1000, 'groups': 233, 'total_weight': 23258, 'total_cost_minutes': 115487} 115091 0.011577999917790294 8d0da08bfb3df0b66df07debf793e1fbf156a2d53cb96d6324343e7a9770d773
+10000 50 {'valid': True, 'items': 10000, 'groups': 2252, 'total_weight': 225169, 'total_cost_minutes': 11273324} 11269852 0.031885874923318624 aefe3f04bbbfff250d0748d0f2445399dbf0b2e006defc8bae5602e429a7ed28
+10000 100 {'valid': True, 'items': 10000, 'groups': 2252, 'total_weight': 225169, 'total_cost_minutes': 11273137} 11269852 0.03626537509262562 8c6ab649526fe62e398892a077bae944a9d694c75cd0c21fa5c79cb0724cffdb
+10000 0 {'valid': True, 'items': 10000, 'groups': 2252, 'total_weight': 225169, 'total_cost_minutes': 11273342} 11269852 0.02899141702800989 b99a4d85ac68d50f5d9bdb70e135b300e4c8d4c4ce1a8fb7ca3229fbdb0bb143
+300000 50 {'valid': True, 'items': 300000, 'groups': 68247, 'total_weight': 6824638, 'total_cost_minutes': 10245680772} 10245575846 1.0902532080654055 d69bef897060d5df53767a8aa3705f4dac60706e7da7760505e65f54ea748f79
+300000 100 {'valid': True, 'items': 300000, 'groups': 68247, 'total_weight': 6824638, 'total_cost_minutes': 10245680069} 10245575846 1.0281917499378324 7ff525d008551e73eec793f6d39cdb5f8a20da29a1b1e92cdc46065ea1d38064
+300000 0 {'valid': True, 'items': 300000, 'groups': 68247, 'total_weight': 6824638, 'total_cost_minutes': 10245683149} 10245575846 0.9363047920633107 9fd33a32de65ac2bdbb9373263c424270d18201c740a4daa189b93350d9583db

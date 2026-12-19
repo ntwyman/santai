@@ -1,0 +1,22 @@
+{
+  "valid": true,
+  "items": 300000,
+  "groups": 68247,
+  "total_weight": 6824638,
+  "total_cost_minutes": 10245623572,
+  "dataset": "santas_list_capacities.json",
+  "dataset_sha256": "1cd1b759724c427dc7e862612b41a649c463fb92ae15f810b9c856d7cc9f778f",
+  "prefix_length": 300000,
+  "solver": "Nick Twyman (user supplied)",
+  "lower_bound_minutes": 10245608823,
+  "gap_percent": 0.000143954354053519,
+  "runtime_seconds": null,
+  "optimality": "not_proved",
+  "solution_file": "solutions/nick_twyman_solution.json",
+  "solution_sha256": "d2406713cab7fe6b6682e26dd958b84a6f2599ec1020455ae1c5231662a69fc5",
+  "bound_cap": 512,
+  "bound_method": "solvers.experiments.exact.bundle.bound",
+  "bound_mode": 4,
+  "bound_depth": 3,
+  "source": "../santa/nick_twyman_solution.json"
+}
