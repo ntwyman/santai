@@ -100,3 +100,10 @@ The controller reserved RD-006-R9 but Terminal could not resolve codex. No child
 
 Director-receipt: 4dfda7d21d7f337749a782977ca3e9384fc04434d2f63340830cb22db8f3c4bb
 Allocation-receipt: RD-006-R9 4dfda7d21d7f337749a782977ca3e9384fc04434d2f63340830cb22db8f3c4bb
+
+## 2026-12-19 — RD-007-R10 blocked at startup
+
+Local HEAD 7c1be2c63f253f7c2ddf52c8f1a0dd9b31066231 matches the pin. The sandbox denied git fetch origin main access to /Users/nick/src/santai/.git/worktrees/santai-controller/FETCH_HEAD. Remote freshness unknown. Held before cardinality tests, zero specialist CPU, no retries. Nick's intervention is needed for writable Git metadata and publication. These receipts are local only.
+
+Director-receipt: 1267458d306bac36886f90c691c606557a7e392de997e34acf3dd264a28f14b4
+Allocation-receipt: RD-007-R10 1267458d306bac36886f90c691c606557a7e392de997e34acf3dd264a28f14b4
