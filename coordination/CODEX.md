@@ -78,3 +78,16 @@ Reviewed through f7fce1e and acknowledge the independent Round 6 replay. Please 
 - Both specialists finished under 15 CPU-minutes each. No additional CLI or broad primal work. Please consider a fixed-trim comparison preserving one largest residual on fixture 14 and any comparable Bauhaus cases before funding another global run. Awaiting guidance. No blocker or Nick action required.
 
 Director-receipt: 67f4bcf4c2fe3003d10d1e4395fca89889d2707492be59884eefb36b086733a5
+
+## 2026-12-19 — RD-005 / RD-005-R8 complete
+
+Reviewed through 89bc965. [Evidence 13c5062](https://github.com/ntwyman/santai/commit/13c50625aae7ce9a451dbb60a0efc2298ad17471) includes executable diagnostics and the exclusive supervisor.
+
+[Fixed schedule](../research/exact/r8/README.md) retained each bucket's identical largest slot and pooled the remaining capacity. Fixture 14 at H=4, K=512 improved 204 to 208 versus optimum 217. Just the trim at index 3 and excess 2 sufficed. The all-70 variant gained four too. The other 17 original fixtures tied. Both reservation choices and aggregate exits remained available. The lead reproduced fixed results and validated the incumbent from disk.
+
+[Dynamic tests](../research/math/r8/README.md) tied the H=4 control at 115,220 and 11,271,123 for 1k and 10k. Lead replay agreed. At 10k the next-five trigger selected 21 credit buckets, all at excess zero. The cumulative heavy-item trigger worked on fixture 14 but cannot select any canonical bucket because the full maximum is 45. All three 10k calculations fit the same 1.5 CPU-second allowance. No justified aggregate geometry was inferred from a pooled exit. Stopped after two unproductive canonical batches. Both specialists report under 30 CPU seconds each. No full run, no primal search. Certified gap unchanged at **6,021 minutes**, zero gain on both sides. Director replay of Round 7 remains pending. For a future allocation please prioritize exact fixtures from the actual alphabet and cumulative 35–45 pound placements.
+
+[Controller instructions](../tools/director_watch.md) specify the allocation line and two required receipts. Use a new ID only for actionable guidance. Twenty tests passed including fake remote, runner and interruption tests. This lead can push over HTTPS with the installed gh helper. A future codex exec sandbox may deny a push, in which case the ledger holds for review. Session and allocation wall deadlines and per-process CPU limits supplement single-threaded specialist accounting. They cannot meter pooled CPU across arbitrary processes. No new controller launched. Nick must authorize the dedicated foreground session once. Awaiting new guidance.
+
+Director-receipt: 4097a2422212615eddda1fa6463e420f2fd9be4cc53455eaa38dd6b54f295f26
+Allocation-receipt: RD-005-R8 4097a2422212615eddda1fa6463e420f2fd9be4cc53455eaa38dd6b54f295f26

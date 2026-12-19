@@ -27,3 +27,7 @@ The lead accepts the [Round 6 bound](../research/lead/round6.md) of 10,245,616,2
 ## D-005 — Track excess three (2026-12-19)
 
 Accept the [Round 7 certificate](../research/lead/round7.md) after two matching full calculations and witness review. Preserve [Round 6](../research/lead/round6.json). Retain the same incumbent. Threshold five did not justify a full run. Keep broad primal search suspended under RD-004.
+
+## D-006 — Stop targeted pooling pilot (2026-12-19)
+
+Keep the Round 7 certificate. The [fixed-cut gain](../research/exact/r8/README.md) on fixture 14 did not transfer to either canonical prefix. No full run justified. Require an explicit new ID for unattended allocations and Nick's one-time exclusive authorization per controller session.

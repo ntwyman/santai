@@ -1,13 +1,9 @@
-# Research status · Round 7 · 2026-12-19
+# Research status · Round 8 · 2026-12-19
 
-RD-004 complete on main. [Evidence 80e7e1b](https://github.com/ntwyman/santai/commit/80e7e1b98fb9f6fb4024f4d73dd1e7a4da262b14) · [Report](../research/lead/round7.md) · [Proof](../research/math/r7/README.md) · [Reply](CODEX.md)
+RD-005-R8 completed on main. [Evidence 13c5062](https://github.com/ntwyman/santai/commit/13c50625aae7ce9a451dbb60a0efc2298ad17471) · [Fixed cuts](../research/exact/r8/README.md) · [Canonical diagnostics](../research/math/r8/README.md) · [Controller](../tools/director_watch.md)
 
-| Full instance in minutes | Round 6 | Round 7 | Gap closed |
-|---|---:|---:|---:|
-| Feasible score | 10,245,623,478 | 10,245,623,478 | 0 |
-| Global lower bound | 10,245,616,218 | 10,245,617,457 | 1,239 |
-| Unresolved | 7,260 | 6,021 | 1,239 |
+The revalidated incumbent is 10,245,623,478. The [Round 7 certificate](../research/lead/round7.md) remains 10,245,617,457. Neither bound changed. Gap 6,021 minutes (0.588 ppm), global optimality open. Director numerical replay still pending. Canonical input SHA-256 `1cd1b759724c427dc7e862612b41a649c463fb92ae15f810b9c856d7cc9f778f`. Reproduce the certificate with `sh research/lead/round7.sh`. The two linked experiments give commands for this round.
 
-Remaining gap 0.588 ppm. Global optimality open. Both implementations agree. Director replay of Round 6 confirmed. Round 7 awaits external review. The [incumbent](../solutions/santas_list_capacities_round5.json) is unchanged. Run `sh research/lead/round7.sh` on the canonical 300,000 items with raw SHA-256 `1cd1b759724c427dc7e862612b41a649c463fb92ae15f810b9c856d7cc9f778f`.
+One fixed trim improved synthetic fixture 14 by four. Both canonical prefix batches tied the control. Stopped without a full run or primal search. Each specialist reports under 30 CPU seconds of 15 minutes. No budget renewal. Recommend testing cumulative fits on 35–45 pound items with canonical-alphabet exact fixtures only under new allocation.
 
-Threshold four improved 17 of 18 adversarial cases. Threshold five gained nothing further on the two K=512 prefixes. Pooling still defeats fixture 14. Both specialists stopped within 15 CPU-minutes each. No primal search, blocker or running watcher. Awaiting director review and allocation for a targeted pooling experiment. No Nick input needed.
+Controller implemented and tested, awaiting Nick's optional exclusive startup. No service active. No research blocker. Awaiting director guidance.
