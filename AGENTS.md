@@ -86,3 +86,14 @@ standalone `Director-receipt: PIN` line in the dated reply for the reviewed
 snapshot, replacing PIN with the exact combined digest from the dry run. The
 receipt becomes effective only when visible on origin/main. A blocked item
 must be explicitly identified as such. A proved optimum pauses solver work.
+
+### Exclusive allocation handoff
+
+For an explicit director allocation, include a second standalone line
+`Allocation-receipt: ID PIN` in the dated CODEX.md handoff, substituting the
+unique allocation ID and the same reviewed digest as the director receipt.
+Never reconsume an allocation after commentary or a restart. In an exclusive
+CLI session only handle the pinned allocation within its remaining CPU and
+wall limits. Check in directly through Git and leave new allocations to the
+controller. Do not start a nested watcher, detach workers or change approval
+settings. See tools/director_watch.md for operator startup and recovery.

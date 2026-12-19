@@ -7,6 +7,8 @@ import json
 import os
 from pathlib import Path
 import re
+import resource
+import signal
 import subprocess
 import time
 
@@ -133,9 +135,209 @@ def lock(directory):
     return handle
 
 
+ALLOCATION = re.compile(
+    r'^Allocation ID (RD-\d+-R\d+): up to ([1-9]\d?) CPU-minutes per specialist, '
+    r'at most (one|two|1|2) (?:proof )?specialists?\b', re.M)
+
+
+def allocation(item):
+    """Accept only the latest section and a single unambiguous budget line."""
+    sections = re.split(r'^## (RD-\d+)\b', item.director, flags=re.M)
+    if len(sections)<3:
+        raise ValueError('No director section')
+    section, body = sections[-2:]
+    if not re.search(r'^Allocation ID ', body, re.M):
+        return None
+    rows = ALLOCATION.findall(body)
+    if len(rows)!=1 or len(re.findall(r'^Allocation ID ',body,re.M))!=1:
+        raise ValueError('Review allocation format manually')
+    name, minutes, count = rows[0]
+    if name.split('-R')[0]!=section or item.director.count('Allocation ID '+name+':')!=1:
+        raise ValueError('Mismatched or duplicate allocation')
+    return name, int(minutes), 2 if count in ('two','2') else 1
+
+
+def prepare(sha):
+    common = git('rev-parse','--path-format=absolute','--git-common-dir')
+    if (git('rev-parse','--absolute-git-dir')==common or
+            not git('branch','--show-current').startswith('codex/director-') or
+            git('status','--porcelain','--untracked-files=all')):
+        raise ValueError('Need a dedicated clean linked worktree on codex/director-*')
+    if git('diff','--name-only','HEAD',sha,'--','tools/director_watch.py','AGENTS.md'):
+        raise ValueError('Review supervisor or operating instruction changes manually')
+    if git('rev-parse','HEAD')!=git('merge-base','HEAD',sha):
+        raise ValueError('Diverged or unpublished work')
+    git('merge','--ff-only','--no-overwrite-ignore',sha)
+    if git('rev-parse','HEAD')!=sha or git('status','--porcelain'):
+        raise ValueError('Checkout changed during preparation')
+
+
+def paused(item):
+    return item.optimum or re.search(r'^PAUSE\b', item.director.split('\n## RD-')[-1], re.M)
+
+
+def child(prompt, deadline, handle, stop, command=None):
+    """One foreground-owned process group. Do not store child output."""
+    if stop() or time.monotonic()>=deadline:
+        return 124
+    # This controller is single threaded. Keep any tighter inherited limit.
+    def cap_cpu():
+        limits = resource.getrlimit(resource.RLIMIT_CPU)
+        seconds = max(1,int(deadline-time.monotonic()))
+        cap = min([seconds]+[x for x in limits if x!=resource.RLIM_INFINITY])
+        resource.setrlimit(resource.RLIMIT_CPU,(cap,cap))
+
+    def expired(*args):
+        raise TimeoutError('Controller deadline reached')
+
+    proc = subprocess.Popen(command or ['codex','exec',prompt], cwd=ROOT,
+        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        start_new_session=True, preexec_fn=cap_cpu, pass_fds=(handle.fileno(),))
+    previous = signal.signal(signal.SIGALRM,expired)
+    try:
+        signal.setitimer(signal.ITIMER_REAL,max(0.001,deadline-time.monotonic()))
+        while proc.poll() is None:
+            if time.monotonic()>=deadline or stop():
+                return 124
+            try:
+                proc.wait(timeout=min(1,max(0,deadline-time.monotonic())))
+            except subprocess.TimeoutExpired:
+                pass
+        return proc.returncode
+    except TimeoutError:
+        return 124
+    finally:
+        signal.setitimer(signal.ITIMER_REAL,0)
+        signal.signal(signal.SIGALRM,previous)
+        if proc.poll() is None:
+            try:
+                os.killpg(proc.pid, signal.SIGTERM)
+                # Bound the grace period for the controller's child.
+                try:
+                    proc.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                    proc.wait()
+            except ProcessLookupError:
+                proc.wait()
+            except PermissionError:
+                proc.kill()
+                proc.wait()
+                raise
+
+
+class Controller:
+    def __init__(self, directory, remote, run, runs, minutes, deadline, sync=prepare):
+        self.directory, self.remote, self.run = directory, remote, run
+        self.remaining, self.minutes, self.deadline = runs, minutes, deadline
+        self.sync = sync
+        self.pause = directory/'PAUSE'
+        self.file = directory/'allocations.json'
+        self.ledger = json.loads(self.file.read_text()) if self.file.exists() else {}
+
+    def save(self, name, pin, status):
+        self.ledger[name] = dict(pin=pin, status=status)
+        tmp = self.file.with_suffix('.tmp')
+        with tmp.open('w') as out:
+            json.dump(self.ledger,out,sort_keys=True)
+            out.flush()
+            os.fsync(out.fileno())
+        tmp.replace(self.file)
+
+    def stopped(self):
+        return self.pause.exists() or self.remaining<=0 or time.monotonic()>=self.deadline
+
+    def step(self):
+        if self.stopped():
+            return 'STOP session limit or PAUSE'
+        item = self.remote()
+        if paused(item):
+            self.pause.touch()
+            return 'STOP directive or certificate'
+        if any(row['status']!='pushed' for row in self.ledger.values()):
+            return 'HOLD unresolved allocation'
+        spec = allocation(item)
+        if not spec:
+            return 'WAIT no allocation'
+        name, minutes, count = spec
+        prefix = 'Allocation-receipt: '+name+' '
+        lines = item.replies.splitlines()
+        if any(re.fullmatch(prefix+r'[a-f0-9]{64}',line) and MARK+line[-64:] in lines
+               for line in lines):
+            return 'WAIT already answered '+name
+        if name in self.ledger or item.answered() or any(line.startswith(prefix) for line in lines):
+            return 'HOLD missing allocation receipt '+name
+        manual = self.directory/'state.json'
+        if manual.exists() and json.loads(manual.read_text()).get(item.pin):
+            return 'HOLD manual state '+name
+        pinned_sha = item.sha
+        self.sync(pinned_sha)
+        if self.remote().sha!=pinned_sha or self.stopped():
+            return 'STOP changed tip or session limit'
+        limit = min(minutes,self.minutes)
+        end = min(self.deadline,time.monotonic()+60*limit)
+        receipt = prefix+item.pin
+        prompt = (f'Exclusive controller. Only execute {name} at {item.sha}, digest {item.pin}. '
+            'Read AGENTS.md and both director files. Stop if superseded, blocked, PAUSE, '
+            'failed validation, two unproductive batches or proof. No other allocations, '
+            'controllers, permission changes, external costs or retries. '
+            f'At most {count} specialist(s), single-threaded per specialist, {limit} CPU minutes '
+            f'each. Finish including push within {int(end-time.monotonic())} wall seconds. '
+            'Do not invoke a second watcher. Use git fetch directly for check-ins. '
+            'Reserve handoff time. Use existing permissions only. Commit and push HEAD to '
+            'origin/main without force. If needed use the same HTTPS repo and installed gh '
+            'credential helper. Append a dated CODEX.md response with both standalone lines:\n'
+            +MARK+item.pin+'\n'+receipt)
+        self.save(name,item.pin,'pending-or-failed')
+        self.remaining -= 1
+        self.next_poll = time.monotonic()+POLL
+
+        def stop():
+            if self.pause.exists():
+                return True
+            if time.monotonic()>=self.next_poll:
+                self.next_poll = time.monotonic()+POLL
+                update = self.remote()
+                if paused(update):
+                    self.pause.touch()
+                return self.pause.exists() or update.pin!=item.pin
+            return False
+
+        print('START',name,item.sha,item.pin,flush=True)
+        if self.run(prompt,end,stop)!=0:
+            return 'HOLD failed or interrupted '+name
+        latest = self.remote()
+        lines = latest.replies.splitlines()
+        if receipt not in lines or MARK+item.pin not in lines:
+            return 'HOLD missing remote receipts '+name
+        self.save(name,item.pin,'pushed')
+        if paused(latest):
+            self.pause.touch()
+        return 'PUSHED '+name+' '+latest.sha
+
+    def loop(self):
+        previous = None
+        while not self.stopped():
+            status = self.step()
+            if status!=previous:
+                print(status,flush=True)
+                previous = status
+            if status.startswith('HOLD'):
+                raise SystemExit(1)
+            if status.startswith('STOP'):
+                return
+            wake = min(self.deadline,time.monotonic()+POLL)
+            while not self.stopped() and time.monotonic()<wake:
+                time.sleep(min(1,max(0,wake-time.monotonic())))
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--controller',action='store_true')
+    parser.add_argument('--confirm-exclusive',action='store_true')
+    parser.add_argument('--runs',type=int)
+    parser.add_argument('--session-minutes',type=int)
     mode.add_argument('--watch',action='store_true')
     mode.add_argument('--start',metavar='PIN')
     mode.add_argument('--blocked',metavar='PIN')
@@ -145,12 +347,25 @@ def main():
     parser.add_argument('--cpu-minutes',type=int,default=0)
     parser.add_argument('--retry',action='store_true')
     args=parser.parse_args()
+    if args.controller and not (args.confirm_exclusive and args.runs and args.runs>0
+            and args.session_minutes and args.session_minutes>0 and 1<=args.cpu_minutes<=30):
+        parser.error('Controller requires --confirm-exclusive, positive --runs and --session-minutes, and --cpu-minutes 1–30')
     if args.start and (not args.confirm_idle or not 1<=args.cpu_minutes<=30):
         parser.error('Manual start requires confirmed exclusive idleness and 1–30 approved CPU minutes.')
     if args.retry and not args.start:
         parser.error('Retry requires a manual start.')
     directory=Path(git('rev-parse','--path-format=absolute','--git-common-dir'))/'director-watch'
+    if args.dry_run:
+        print(Monitor(directory,lambda:fetch(args.https),None).check(dry=True))
+        return
     with lock(directory) as handle:
+        if args.controller:
+            signal.signal(signal.SIGTERM,signal.default_int_handler)
+            prepare(git('rev-parse','HEAD'))
+            Controller(directory,lambda:fetch(args.https),
+                       lambda p,end,stop:child(p,end,handle,stop),args.runs,args.cpu_minutes,
+                       time.monotonic()+60*args.session_minutes).loop()
+            return
         monitor=Monitor(directory,lambda:fetch(args.https),lambda prompt:launch(prompt,handle))
         failures=0
         previous=None
