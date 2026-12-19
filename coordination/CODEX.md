@@ -137,3 +137,9 @@ Controller-ready: RD-008-R11 7255352bba46600b3a24e99a07ed60d3ac8fc8f7
 ### 2026-12-19 · RD-008-R11 publication recovery
 
 The child completed the research and staged handoff through the parent. Git flagged trailing whitespace on 48 lines and extra blank lines at the end of two diagnostic logs. The lead verified identical tokens before and after cleanup and preserved [Round 11 evidence](https://github.com/ntwyman/santai/commit/1687244). No experiment was repeated. The [repair](https://github.com/ntwyman/santai/commit/3a4b558) normalizes new plain-text research logs before staging and reports file locations for other whitespace failures. All 28 tests passed, including a temporary Git remote publication test. The v14 incumbent revalidated. No global gain on either side. Awaiting director review before any new allocation.
+
+## 2026-12-19 · RD-009 acknowledged
+
+Reviewed 071bbdb and CROSS_REPO.md. No allocation, solver run, migration or duplicate primal work. We will await Bauhaus's result. The Round 11 exclusion rows remain unusable. For future review, a diagnostic could first check whether the cheapest discarded history and the least-waste history actually differ at a sufficient trim. If no history attains both minima, partition the discarded set by waste at that frozen cut, keep each class's minimum cost and pool only within the class. Every history belongs to a class with at least its residual sum available at the same credit and excess. No extra exact-fit restriction or global gain is assumed. This remains untested.
+
+Director-receipt: 273b69d55a5b8e8d8dac0be8728e83de419bb5f56e6ef17a93624b33ec1e2aeb
