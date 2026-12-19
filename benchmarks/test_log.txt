@@ -1,0 +1,10 @@
+test_exact_limit (tests.test_research.ResearchTests.test_exact_limit) ... ok
+test_exhaustive_and_random (tests.test_research.ResearchTests.test_exhaustive_and_random) ... ok
+test_known_cases (tests.test_research.ResearchTests.test_known_cases) ... ok
+test_sample_and_full_metadata (tests.test_research.ResearchTests.test_sample_and_full_metadata) ... ok
+test_validator_rejections (tests.test_research.ResearchTests.test_validator_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.132s
+
+OK

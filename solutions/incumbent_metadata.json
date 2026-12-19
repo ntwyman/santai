@@ -1,0 +1,17 @@
+{
+  "valid": true,
+  "items": 300000,
+  "groups": 68359,
+  "total_weight": 6824638,
+  "total_cost_minutes": 10262545196,
+  "dataset": "santas_list_capacities.json",
+  "dataset_sha256": "1cd1b759724c427dc7e862612b41a649c463fb92ae15f810b9c856d7cc9f778f",
+  "prefix_length": 300000,
+  "solver": "first_fit",
+  "lower_bound_minutes": 10245575846,
+  "gap_percent": 0.16562612248510214,
+  "runtime_seconds": 0.662098,
+  "optimality": "not_proved",
+  "solution_file": "solutions/santas_list_capacities_first_fit.json",
+  "solution_sha256": "fea31d70e6748b6ed5c93f572f2f2fffa281b09346c51d5850272de71de7b7a8"
+}
